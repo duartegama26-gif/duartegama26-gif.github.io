@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Florescer</title>
+<meta name="description" content="Plano de leitura da Bíblia inteira em 2027, com leituras diárias para marcar e domingos livres.">
+<meta property="og:title" content="Florescer"><meta property="og:description" content="Plano de leitura da Bíblia inteira em 2027, com leituras diárias para marcar e domingos livres."><meta property="og:type" content="website"><meta property="og:url" content="https://duartegama26-gif.github.io/florescer/"><meta property="og:image" content="https://duartegama26-gif.github.io/florescer/icone-512.png">
+<meta name="theme-color" content="#F2E6D9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Florescer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Cormorant Infant';src:url(cormorant.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Great Vibes';src:url(vibes.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Mulish';src:url(mulish.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--bg:#F6EADD;--card:#FFFBF4;--ink:#54362F;--mut:#80594F;--rule:#E6CDBF;--rosa:#E9C3BA;--soft:#F3DCD2;--car:#A55659}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0}h2{font:700 34px/1.1 "Cormorant Infant",Georgia,serif}p{margin:0}
+.band{padding:44px max(16px,calc((100vw - 900px)/2))}
+button{font:inherit;font-weight:600;color:inherit;background:#FFFBF4B8;border:1.5px solid #B98B80;border-radius:24px;min-height:46px;padding:6px 18px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.cheio{background:var(--car);border-color:var(--car);color:#fff}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+label.r{display:flex;align-items:center;gap:14px;min-height:56px;cursor:pointer;font-size:19px;font-weight:600}
+label.r input{appearance:none;flex:none;width:34px;height:34px;margin:0;cursor:pointer;border-radius:8px;background:center/32px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 27C5 19 3 14 4 10C5 5 12 4 16 10C20 4 27 5 28 10C29 14 27 19 16 27Z' fill='%23FFF6F0' stroke='%23A55659' stroke-width='2'/%3E%3C/svg%3E")}
+label.r input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 27C5 19 3 14 4 10C5 5 12 4 16 10C20 4 27 5 28 10C29 14 27 19 16 27Z' fill='%23C27673' stroke='%23A55659' stroke-width='2'/%3E%3Cpath d='M10.500 14.500l4.200 4.500 7-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+label.r:has(:checked) span{text-decoration:line-through;color:var(--mut)}
+#hoje,#verso{background-color:#F2E6D9;position:relative;isolation:isolate;overflow:hidden}
+#hoje::before,#hoje::after,#verso::before,#verso::after{content:"";position:absolute;z-index:-1;inset:0;background:url(fundo.jpg) top/100% auto no-repeat}
+#hoje::before{-webkit-mask:linear-gradient(#000 300px,#0000 520px);mask:linear-gradient(#000 300px,#0000 520px)}
+#hoje::after{background-position:bottom;-webkit-mask:linear-gradient(0deg,#000 300px,#0000 520px);mask:linear-gradient(0deg,#000 300px,#0000 520px)}
+#hoje{padding-top:30px;padding-bottom:56px}
+.top{text-align:center}.top h1{font:400 clamp(50px,15vw,100px)/1.2 "Great Vibes","Snell Roundhand",cursive}
+.top p{font-weight:600}#save{font-size:14px;min-height:22px;color:var(--mut)}
+#jardim{display:block;overflow:visible;width:100%;margin-top:6px}#jardim g[data-m]{cursor:pointer}
+#dia{position:relative;background:var(--card);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-8px;border-radius:14px;padding:26px 24px;margin-top:-30px;box-shadow:0 8px 26px #7A4A3A2B}
+#dia h2{font-size:31px}#dia .m{color:var(--mut);margin:4px 0 8px}#dia label+label{border-top:1px solid var(--rule)}
+#dia .fim{display:flex;align-items:center;gap:14px;margin-top:8px;font-weight:800;color:var(--car)}#dia .fim[hidden]{display:none}#dia .fim svg{flex:none;transform:rotate(-7deg)}
+.nav{display:flex;gap:8px;margin-top:16px}.nav button{flex:1 1 0;padding:6px 8px}
+#aviso{margin:14px auto 0;text-align:center;width:fit-content;max-width:100%;background:#FFFBF4D9;border-radius:18px;padding:5px 16px}#aviso:empty{display:none}
+#num{margin:8px 0 22px}#num b{font:700 32px "Cormorant Infant",Georgia,serif;color:var(--car)}
+.gr{margin-bottom:20px}.gr h3{font:600 15px/1.4 Mulish,Arial,sans-serif;color:var(--mut);margin-bottom:5px}
+.pr{display:flex;flex-wrap:wrap;gap:5px 3px;border-bottom:6px solid #CFA493;border-radius:0 0 4px 4px}
+.lv{position:relative;height:142px;border:1.5px solid var(--c);border-radius:6px 6px 0 0;overflow:hidden;background:var(--card);flex:0 0 auto}
+.lv i{position:absolute;inset:auto 0 0;background:var(--c)}
+.lv span{position:absolute;inset:0;display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:800;line-height:1;white-space:nowrap;color:var(--c)}
+.lv span.c{color:#fff}
+#atraso{background:var(--soft)}#atraso p{margin:6px 0 10px}#atraso .nav{flex-wrap:wrap}#atraso .nav button{flex:0 1 auto;padding:6px 18px}
+#ano{background:var(--soft)}
+#meses{display:flex;gap:8px;overflow-x:auto;margin:16px 0;padding:4px}
+#meses button{flex:none;width:92px;border:1px solid var(--rule);border-radius:14px;background:var(--card);padding:10px 4px;font-size:14px;line-height:1.3}
+#meses svg{display:block;margin:0 auto 4px}#meses small{display:block;font-size:13px;font-weight:400}
+#meses [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#lista{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:6px 14px}
+#lista button{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:11px 2px;align-items:center;font-weight:400}
+#lista button+button{border-top:1px solid var(--rule)}
+#lista .d{color:var(--mut)}#lista .ok{color:var(--car);font-weight:800;font-size:14px}#lista .now{font-weight:800}
+.como ul{padding-left:20px;margin:14px 0 0;max-width:66ch}.como li{margin-bottom:8px}.como li::marker{color:var(--car)}
+#copia{padding-top:0}#copia p{max-width:66ch;margin:8px 0 12px}#copia .nav button{flex:0 1 auto;padding:6px 18px}
+#cod{display:block;width:100%;height:92px;font:16px/1.4 monospace;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:12px;resize:vertical}
+#verso{text-align:center;padding-top:40px;min-height:min(128vw,560px)}
+#verso::before{background-position:bottom;-webkit-mask:linear-gradient(0deg,#000 60%,#0000);mask:linear-gradient(0deg,#000 60%,#0000)}#verso::after{display:none}
+#verso p{font:700 clamp(25px,5vw,34px)/1.25 "Cormorant Infant",Georgia,serif;max-width:21ch;margin:0 auto}#verso cite{display:block;margin-top:10px;font-style:normal;font-weight:600}
+@media(max-width:699px){.top h1{position:relative;left:-14px}.top h1+p{margin-top:8px}}
+@media(min-width:700px){
+#hoje::before,#hoje::after,#verso::before,#verso::after{display:block;background-size:auto 900px;-webkit-mask:linear-gradient(90deg,#000 220px,#0000 390px);mask:linear-gradient(90deg,#000 220px,#0000 390px);background-position:left top}
+#hoje::after,#verso::after{background-position:right top;-webkit-mask:linear-gradient(270deg,#000 220px,#0000 390px);mask:linear-gradient(270deg,#000 220px,#0000 390px)}
+#verso::before{background-position:left bottom}#verso::after{background-position:right bottom}
+#verso{min-height:460px;padding-top:130px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#instalar{background:var(--card)}#instalar p{max-width:66ch;margin-top:8px}#instalar .nav button{flex:0 1 auto;padding:6px 18px}#instalar[hidden],#instalar [hidden]{display:none}
+</style></head><body>
+<section class="band" id="hoje">
+<div class="top"><h1>Florescer</h1><p>A Bíblia inteira em 2027</p><p id="save" role="status"></p></div>
+<svg id="jardim" role="img" aria-label="Jardim com doze flores, uma para cada mês. Cada flor abre conforme as leituras do mês são marcadas."></svg>
+<div id="dia"></div>
+<div class="nav"><button id="ant">Anterior</button><button id="hj" class="cheio">Hoje</button><button id="prox">Próximo</button></div>
+<p id="aviso"></p>
+</section>
+<section class="band" id="instalar" hidden><h2>Coloque na tela do celular</h2><p>Com o ícone, o plano abre direto, como um aplicativo, e funciona sem internet.</p>
+<p id="icand">No Android, abra esta página no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial" ou "Instalar aplicativo".</p>
+<p id="icios" hidden>No iPhone, abra esta página no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Faça isso antes de começar a marcar, porque o ícone não recebe as marcações feitas no Safari. Se você já marcou algo, use o código em "Guarde seu progresso".</p>
+<div class="nav"><button id="icsim" class="cheio" hidden>Adicionar o ícone</button><button id="icnao">Agora não</button></div></section>
+<section class="band" id="atraso" hidden><h2>Para colocar em dia</h2><p>O domingo é livre para isso. Comece pela leitura mais antiga.</p><div id="pend"></div><div class="nav"><button id="tudo">Marcar tudo até ontem como lido</button><button id="volta" hidden>Desfazer</button></div></section>
+<section class="band" id="estante"><h2>Sua estante</h2><p id="num"></p><div id="livros"></div></section>
+<section class="band" id="ano"><h2>Ano completo</h2><div id="meses"></div><div id="lista"></div></section>
+<section class="band como"><h2>Como o plano funciona</h2><ul>
+<li>São os 66 livros da Bíblia, com 1.189 capítulos, em 313 dias de leitura. O domingo é livre.</li>
+<li>De segunda a sábado há uma leitura do Antigo Testamento.</li>
+<li>Na segunda, na quarta e na sexta entra também um salmo. O Salmo 119 foi dividido em quatro dias.</li>
+<li>Na terça, na quinta e no sábado entra o Novo Testamento, de Mateus a Apocalipse.</li>
+<li>Os livros de Provérbios, Eclesiastes, Cânticos e Jó vêm depois de 1 Reis. Os profetas vêm depois de 2 Reis, em ordem próxima da cronológica. Crônicas, Esdras, Ester e Neemias ficam para o fim do ano. A data de Joel e a de Obadias são discutidas.</li>
+<li>Cada dia leva de 10 a 15 minutos, em uma estimativa de cerca de 180 palavras por minuto. Qualquer tradução serve.</li>
+<li>Cada mês tem uma flor no jardim, que abre conforme você marca as leituras. Quando o mês fica completo, uma borboleta pousa nela.</li></ul></section>
+<section class="band" id="copia"><h2>Guarde seu progresso</h2><p>As marcações ficam só neste aparelho e neste navegador. Para trocar de celular ou ter uma cópia, copie o código e guarde em uma mensagem para você mesma. No outro aparelho, cole o código aqui e toque em Restaurar. O código da página antiga, a do Claude, também funciona aqui.</p><label for="cod">Código do progresso</label><textarea id="cod" autocomplete="off" spellcheck="false"></textarea><div class="nav"><button id="copiar" class="cheio">Copiar código</button><button id="rest">Restaurar</button></div><p id="cmsg" role="status"></p></section>
+<section class="band" id="verso"><p>"Seca-se a erva, e cai a sua flor, mas a palavra de nosso Deus permanece eternamente."</p><cite>Isaías 40:8</cite></section>
+<script>
+{
+const P=[["2027-01-01",11,[[0,1,3],[18,1,1]]],["2027-01-02",11,[[0,4,5],[39,1,2]]],["2027-01-04",13,[[0,6,9],[18,2,2]]],["2027-01-05",13,[[0,10,12],[39,3,4]]],["2027-01-06",10,[[0,13,16],[18,3,3]]],["2027-01-07",13,[[0,17,18],[39,5,5]]],["2027-01-08",13,[[0,19,21],[18,4,4]]],["2027-01-09",13,[[0,22,23],[39,6,7]]],["2027-01-11",14,[[0,24,25],[18,5,5]]],["2027-01-12",12,[[0,26,26],[39,8,9]]],["2027-01-13",14,[[0,27,29],[18,6,6]]],["2027-01-14",13,[[0,30,30],[39,10,11]]],["2027-01-15",13,[[0,31,32],[18,7,7]]],["2027-01-16",12,[[0,33,34],[39,12,12]]],["2027-01-18",13,[[0,35,37],[18,8,8]]],["2027-01-19",14,[[0,38,39],[39,13,13]]],["2027-01-20",12,[[0,40,41],[18,9,9]]],["2027-01-21",12,[[0,42,42],[39,14,15]]],["2027-01-22",11,[[0,43,44],[18,10,10]]],["2027-01-23",14,[[0,45,46],[39,16,17]]],["2027-01-25",12,[[0,47,49],[18,11,11]]],["2027-01-26",10,[[0,50,50],[1,1,1],[39,18,18]]],["2027-01-27",12,[[1,2,4],[18,12,12]]],["2027-01-28",10,[[1,5,5],[39,19,20]]],["2027-01-29",12,[[1,6,8],[18,13,13]]],["2027-01-30",10,[[1,9,9],[39,21,21]]],["2027-02-01",14,[[1,10,12],[18,14,14]]],["2027-02-02",12,[[1,13,14],[39,22,22]]],["2027-02-03",11,[[1,15,17],[18,15,15]]],["2027-02-04",11,[[1,18,19],[39,23,23]]],["2027-02-05",12,[[1,20,22],[18,16,16]]],["2027-02-06",12,[[1,23,24],[39,24,24]]],["2027-02-08",14,[[1,25,27],[18,17,17]]],["2027-02-09",11,[[1,28,28],[39,25,25]]],["2027-02-10",11,[[1,29,29],[18,18,18]]],["2027-02-11",13,[[1,30,30],[39,26,26]]],["2027-02-12",12,[[1,31,33],[18,19,19]]],["2027-02-13",12,[[1,34,34],[39,27,27]]],["2027-02-15",13,[[1,35,37],[18,20,20]]],["2027-02-16",11,[[1,38,38],[39,28,28],[40,1,1]]],["2027-02-17",10,[[1,39,40],[18,21,21]]],["2027-02-18",12,[[2,1,2],[40,2,3]]],["2027-02-19",11,[[2,3,4],[18,22,22]]],["2027-02-20",12,[[2,5,6],[40,4,4]]],["2027-02-22",13,[[2,7,9],[18,23,23]]],["2027-02-23",13,[[2,10,11],[40,5,5]]],["2027-02-24",11,[[2,12,13],[18,24,24]]],["2027-02-25",15,[[2,14,14],[40,6,6]]],["2027-02-26",12,[[2,15,16],[18,25,25]]],["2027-02-27",11,[[2,17,17],[40,7,8]]],["2027-03-01",13,[[2,18,20],[18,26,26]]],["2027-03-02",13,[[2,21,22],[40,9,9]]],["2027-03-03",10,[[2,23,24],[18,27,27]]],["2027-03-04",14,[[2,25,25],[40,10,10]]],["2027-03-05",12,[[2,26,27],[18,28,28]]],["2027-03-06",14,[[3,1,2],[40,11,11]]],["2027-03-08",14,[[3,3,4],[18,29,29]]],["2027-03-09",13,[[3,5,6],[40,12,12]]],["2027-03-10",14,[[3,7,8],[18,30,30]]],["2027-03-11",12,[[3,9,10],[40,13,13]]],["2027-03-12",13,[[3,11,13],[18,31,31]]],["2027-03-13",14,[[3,14,14],[40,14,14]]],["2027-03-15",13,[[3,15,16],[18,32,32]]],["2027-03-16",14,[[3,17,18],[40,15,16]]],["2027-03-17",14,[[3,19,21],[18,33,33]]],["2027-03-18",14,[[3,22,22],[41,1,1]]],["2027-03-19",11,[[3,23,25],[18,34,34]]],["2027-03-20",13,[[3,26,26],[41,2,2]]],["2027-03-22",14,[[3,27,29],[18,35,35]]],["2027-03-23",13,[[3,30,31],[41,3,3]]],["2027-03-24",11,[[3,32,33],[18,36,36]]],["2027-03-25",13,[[3,34,35],[41,4,4]]],["2027-03-26",12,[[3,36,36],[4,1,1],[18,37,37]]],["2027-03-27",14,[[4,2,3],[41,5,5]]],["2027-03-29",14,[[4,4,5],[18,38,38]]],["2027-03-30",13,[[4,6,7],[41,6,6]]],["2027-03-31",12,[[4,8,10],[18,39,39]]],["2027-04-01",11,[[4,11,11],[41,7,7]]],["2027-04-02",12,[[4,12,14]]],["2027-04-03",14,[[4,15,16],[41,8,8]]],["2027-04-05",11,[[4,17,19],[18,40,40]]],["2027-04-06",14,[[4,20,21],[41,9,9]]],["2027-04-07",12,[[4,22,24],[18,41,41]]],["2027-04-08",14,[[4,25,27],[41,10,10]]],["2027-04-09",12,[[4,28,28],[18,42,42]]],["2027-04-10",14,[[4,29,30],[41,11,11]]],["2027-04-12",12,[[4,31,32],[18,43,43]]],["2027-04-13",12,[[4,33,34],[41,12,12]]],["2027-04-14",12,[[5,1,3],[18,44,44]]],["2027-04-15",11,[[5,4,5],[41,13,13]]],["2027-04-16",11,[[5,6,7],[18,45,45]]],["2027-04-17",14,[[5,8,9],[41,14,14]]],["2027-04-19",14,[[5,10,12],[18,46,46]]],["2027-04-20",12,[[5,13,13],[41,15,16]]],["2027-04-21",13,[[5,14,17],[18,47,47]]],["2027-04-22",14,[[5,18,20],[41,17,17]]],["2027-04-23",13,[[5,21,22],[18,48,48]]],["2027-04-24",12,[[5,23,24],[41,18,18]]],["2027-04-26",10,[[6,1,2],[18,49,49]]],["2027-04-27",13,[[6,3,4],[41,19,19]]],["2027-04-28",12,[[6,5,6],[18,50,50]]],["2027-04-29",14,[[6,7,8],[41,20,20]]],["2027-04-30",12,[[6,9,10],[18,51,51]]],["2027-05-01",12,[[6,11,12],[41,21,21]]],["2027-05-03",11,[[6,13,15],[18,52,52]]],["2027-05-04",13,[[6,16,16],[41,22,22]]],["2027-05-05",13,[[6,17,19],[18,53,53]]],["2027-05-06",12,[[6,20,20],[41,23,23]]],["2027-05-07",14,[[6,21,21],[7,1,3],[18,54,54]]],["2027-05-08",12,[[7,4,4],[8,1,1],[41,24,24]]],["2027-05-10",14,[[8,2,4],[18,55,55]]],["2027-05-11",13,[[8,5,7],[42,1,1]]],["2027-05-12",13,[[8,8,10],[18,56,56]]],["2027-05-13",13,[[8,11,12],[42,2,3]]],["2027-05-14",13,[[8,13,14],[18,57,57]]],["2027-05-15",10,[[8,15,15],[42,4,4]]],["2027-05-17",13,[[8,16,17],[18,58,58]]],["2027-05-18",12,[[8,18,19],[42,5,5]]],["2027-05-19",14,[[8,20,22],[18,59,59]]],["2027-05-20",12,[[8,23,23],[42,6,6]]],["2027-05-21",11,[[8,24,25],[18,60,60]]],["2027-05-22",11,[[8,26,27],[42,7,7]]],["2027-05-24",12,[[8,28,30],[18,61,61]]],["2027-05-25",12,[[8,31,31],[9,1,1],[42,8,8]]],["2027-05-26",11,[[9,2,3],[18,62,62]]],["2027-05-27",13,[[9,4,6],[42,9,9]]],["2027-05-28",13,[[9,7,10],[18,63,63]]],["2027-05-29",13,[[9,11,12],[42,10,10]]],["2027-05-31",12,[[9,13,14],[18,64,64]]],["2027-06-01",15,[[9,15,16],[42,11,11]]],["2027-06-02",12,[[9,17,18],[18,65,65]]],["2027-06-03",13,[[9,19,19],[42,12,12]]],["2027-06-04",14,[[9,20,22],[18,66,66]]],["2027-06-05",13,[[9,23,24],[42,13,13]]],["2027-06-07",15,[[10,1,2],[18,67,67]]],["2027-06-08",14,[[10,3,4],[42,14,15]]],["2027-06-09",11,[[10,5,6],[18,68,68]]],["2027-06-10",14,[[10,7,7],[42,16,17]]],["2027-06-11",14,[[10,8,8],[18,69,69]]],["2027-06-12",13,[[10,9,10],[42,18,18]]],["2027-06-14",12,[[10,11,12],[18,70,70]]],["2027-06-15",11,[[10,13,13],[42,19,19]]],["2027-06-16",12,[[10,14,15],[18,71,71]]],["2027-06-17",12,[[10,16,17],[42,20,20]]],["2027-06-18",12,[[10,18,19],[18,72,72]]],["2027-06-19",14,[[10,20,20],[42,21,21],[43,1,1]]],["2027-06-21",14,[[10,21,22],[18,73,73]]],["2027-06-22",12,[[19,1,3],[43,2,2]]],["2027-06-23",14,[[19,4,8],[18,74,74]]],["2027-06-24",12,[[19,9,10],[43,3,4]]],["2027-06-25",14,[[19,11,15],[18,75,75]]],["2027-06-26",12,[[19,16,17],[43,5,6]]],["2027-06-28",13,[[19,18,22],[18,76,76]]],["2027-06-29",13,[[19,23,24],[43,7,7]]],["2027-06-30",11,[[19,25,28],[18,77,77]]],["2027-07-01",12,[[19,29,31],[43,8,8]]],["2027-07-02",13,[[20,1,5]]],["2027-07-03",12,[[20,6,8],[43,9,9]]],["2027-07-05",13,[[20,9,12],[21,1,3]]],["2027-07-06",12,[[21,4,7],[43,10,10]]],["2027-07-07",13,[[21,8,8],[17,1,2],[18,78,78]]],["2027-07-08",13,[[17,3,5],[43,11,12]]],["2027-07-09",12,[[17,6,10],[18,79,79]]],["2027-07-10",12,[[17,11,13],[43,13,13]]],["2027-07-12",14,[[17,14,19],[18,80,80]]],["2027-07-13",13,[[17,20,21],[43,14,15]]],["2027-07-14",13,[[17,22,28],[18,81,81]]],["2027-07-15",13,[[17,29,31],[43,16,16]]],["2027-07-16",12,[[17,32,36],[18,82,82]]],["2027-07-17",13,[[17,37,38],[43,17,18]]],["2027-07-19",14,[[17,39,42],[11,1,1],[18,83,83]]],["2027-07-20",13,[[11,2,3],[43,19,19]]],["2027-07-21",13,[[11,4,5],[18,84,84]]],["2027-07-22",14,[[11,6,7],[43,20,20]]],["2027-07-23",12,[[11,8,9],[18,85,85]]],["2027-07-24",15,[[11,10,11],[43,21,21]]],["2027-07-26",13,[[11,12,14],[18,86,86]]],["2027-07-27",12,[[11,15,16],[43,22,22]]],["2027-07-28",13,[[11,17,18],[18,87,87]]],["2027-07-29",10,[[11,19,19],[43,23,23]]],["2027-07-30",12,[[11,20,22],[18,88,88]]],["2027-07-31",14,[[11,23,23],[43,24,25]]],["2027-08-02",12,[[11,24,25],[18,89,89]]],["2027-08-03",12,[[29,1,4],[43,26,26]]],["2027-08-04",11,[[29,5,8],[18,90,90]]],["2027-08-05",12,[[29,9,9],[31,1,2],[43,27,27]]],["2027-08-06",13,[[31,3,4],[27,1,4],[18,91,91]]],["2027-08-07",13,[[27,5,7],[43,28,28],[44,1,1]]],["2027-08-09",13,[[27,8,13],[18,92,92]]],["2027-08-10",11,[[27,14,14],[32,1,2],[44,2,3]]],["2027-08-11",12,[[32,3,7],[18,93,93]]],["2027-08-12",12,[[22,1,2],[44,4,5]]],["2027-08-13",12,[[22,3,6],[18,94,94]]],["2027-08-14",12,[[22,7,8],[44,6,7]]],["2027-08-16",12,[[22,9,12],[18,95,95]]],["2027-08-17",12,[[22,13,14],[44,8,8]]],["2027-08-18",11,[[22,15,19],[18,96,96]]],["2027-08-19",12,[[22,20,22],[44,9,10]]],["2027-08-20",11,[[22,23,26],[18,97,97]]],["2027-08-21",12,[[22,27,28],[44,11,12]]],["2027-08-23",11,[[22,29,31],[18,98,98]]],["2027-08-24",13,[[22,32,35],[44,13,14]]],["2027-08-25",13,[[22,36,38],[18,99,99]]],["2027-08-26",12,[[22,39,40],[44,15,16]]],["2027-08-27",11,[[22,41,43],[18,100,100]]],["2027-08-28",12,[[22,44,44],[45,1,3]]],["2027-08-30",12,[[22,45,48],[18,101,101]]],["2027-08-31",12,[[22,49,50],[45,4,6]]],["2027-09-01",12,[[22,51,54],[18,102,102]]],["2027-09-02",13,[[22,55,57],[45,7,8]]],["2027-09-03",12,[[22,58,61],[18,103,103]]],["2027-09-04",11,[[22,62,63],[45,9,10]]],["2027-09-06",12,[[22,64,66],[18,104,104]]],["2027-09-07",13,[[33,1,3],[45,11,12]]],["2027-09-08",11,[[35,1,3],[18,105,105]]],["2027-09-09",13,[[34,1,3],[45,13,14]]],["2027-09-10",11,[[23,1,2],[18,106,106]]],["2027-09-11",14,[[23,3,4],[45,15,15]]],["2027-09-13",12,[[23,5,6],[18,107,107]]],["2027-09-14",14,[[23,7,8],[45,16,16],[46,1,1]]],["2027-09-15",12,[[23,9,11],[18,108,108]]],["2027-09-16",12,[[23,12,13],[46,2,4]]],["2027-09-17",13,[[23,14,16],[18,109,109]]],["2027-09-18",14,[[23,17,18],[46,5,7]]],["2027-09-20",13,[[23,19,22],[18,110,110]]],["2027-09-21",12,[[23,23,24],[46,8,9]]],["2027-09-22",14,[[23,25,27],[18,111,111]]],["2027-09-23",13,[[23,28,29],[46,10,11]]],["2027-09-24",11,[[23,30,31],[18,112,112]]],["2027-09-25",12,[[23,32,32],[46,12,13]]],["2027-09-27",12,[[23,33,35],[18,113,113]]],["2027-09-28",11,[[23,36,36],[47,1,2]]],["2027-09-29",11,[[23,37,39],[18,114,114]]],["2027-09-30",13,[[23,40,41],[47,3,4]]],["2027-10-01",12,[[23,42,44]]],["2027-10-02",12,[[23,45,47],[47,5,6],[48,1,1]]],["2027-10-04",13,[[23,48,49],[18,115,115]]],["2027-10-05",12,[[23,50,50],[48,2,3]]],["2027-10-06",10,[[23,51,51],[18,116,116]]],["2027-10-07",11,[[23,52,52],[48,4,5]]],["2027-10-08",13,[[24,1,3],[18,117,117]]],["2027-10-09",13,[[24,4,5],[30,1,1],[48,6,6],[49,1,1]]],["2027-10-11",12,[[25,1,3],[18,118,118]]],["2027-10-12",11,[[25,4,5],[49,2,3]]],["2027-10-13",12,[[25,6,8],[18,119,119,"1-48"]]],["2027-10-14",11,[[25,9,10],[49,4,4],[50,1,1]]],["2027-10-15",11,[[25,11,12],[18,119,119,"49-88"]]],["2027-10-16",12,[[25,13,14],[50,2,3]]],["2027-10-18",13,[[25,15,16],[18,119,119,"89-136"]]],["2027-10-19",14,[[25,17,18],[50,4,4],[51,1,2]]],["2027-10-20",13,[[25,19,20],[18,119,119,"137-176"]]],["2027-10-21",14,[[25,21,22],[51,3,5]]],["2027-10-22",13,[[25,23,25],[18,120,120]]],["2027-10-23",13,[[25,26,27],[52,1,3]]],["2027-10-25",12,[[25,28,30],[18,121,121]]],["2027-10-26",14,[[25,31,32],[53,1,3]]],["2027-10-27",13,[[25,33,35],[18,122,122]]],["2027-10-28",12,[[25,36,36],[53,4,6]]],["2027-10-29",13,[[25,37,39],[18,123,123]]],["2027-10-30",14,[[25,40,40],[54,1,3]]],["2027-11-01",12,[[25,41,43],[18,124,124]]],["2027-11-02",12,[[25,44,44],[54,4,4],[55,1,3]]],["2027-11-03",13,[[25,45,47],[18,125,125]]],["2027-11-04",11,[[25,48,48],[56,1,1],[57,1,2]]],["2027-11-05",11,[[26,1,2],[18,126,126]]],["2027-11-06",11,[[26,3,3],[57,3,5]]],["2027-11-08",12,[[26,4,5],[18,127,127]]],["2027-11-09",14,[[26,6,7],[57,6,7]]],["2027-11-10",13,[[26,8,10],[18,128,128]]],["2027-11-11",13,[[26,11,11],[57,8,9]]],["2027-11-12",13,[[26,12,12],[28,1,3],[18,129,129]]],["2027-11-13",13,[[12,1,3],[57,10,10]]],["2027-11-15",15,[[12,4,6],[18,130,130]]],["2027-11-16",11,[[12,7,8],[57,11,11]]],["2027-11-17",12,[[12,9,11],[18,131,131]]],["2027-11-18",13,[[12,12,13],[57,12,13]]],["2027-11-19",15,[[12,14,17],[18,132,132]]],["2027-11-20",12,[[12,18,20],[58,1,2]]],["2027-11-22",14,[[12,21,24],[18,133,133]]],["2027-11-23",12,[[12,25,26],[58,3,5]]],["2027-11-24",13,[[12,27,29],[18,134,134]]],["2027-11-25",14,[[13,1,3],[59,1,2]]],["2027-11-26",14,[[13,4,6],[18,135,135]]],["2027-11-27",13,[[13,7,8],[59,3,5]]],["2027-11-29",14,[[13,9,12],[18,136,136]]],["2027-11-30",13,[[13,13,15],[60,1,2]]],["2027-12-01",12,[[13,16,19],[18,137,137]]],["2027-12-02",13,[[13,20,20],[60,3,3],[61,1,2]]],["2027-12-03",15,[[13,21,24],[18,138,138]]],["2027-12-04",13,[[13,25,26],[61,3,4]]],["2027-12-06",13,[[13,27,29],[18,139,139]]],["2027-12-07",14,[[13,30,31],[61,5,5],[62,1,1],[63,1,1]]],["2027-12-08",10,[[13,32,33],[18,140,140]]],["2027-12-09",12,[[13,34,34],[64,1,1],[65,1,1]]],["2027-12-10",11,[[13,35,36],[14,1,1],[18,141,141]]],["2027-12-11",12,[[14,2,2],[65,2,3]]],["2027-12-13",14,[[14,3,6],[18,142,142]]],["2027-12-14",11,[[14,7,7],[65,4,6]]],["2027-12-15",14,[[14,8,10],[18,143,143]]],["2027-12-16",13,[[36,1,2],[37,1,1],[65,7,8]]],["2027-12-17",12,[[37,2,7],[18,144,144]]],["2027-12-18",13,[[37,8,10],[65,9,10]]],["2027-12-20",12,[[37,11,14],[18,145,145]]],["2027-12-21",13,[[16,1,2],[65,11,12]]],["2027-12-22",13,[[16,3,7],[18,146,146]]],["2027-12-23",15,[[16,8,9],[65,13,14]]],["2027-12-24",12,[[16,10,10],[15,1,3],[18,147,147]]],["2027-12-25",14,[[15,4,5],[65,15,17]]],["2027-12-27",13,[[15,6,8],[18,148,148]]],["2027-12-28",14,[[15,9,9],[65,18,19]]],["2027-12-29",12,[[15,10,12],[18,149,149]]],["2027-12-30",11,[[15,13,13],[65,20,21]]],["2027-12-31",12,[[38,1,4],[18,150,150],[65,22,22]]]];
+const L=new Set([]),KEY='florescer2027',CONTA=false;
+const B="Gênesis|50,Êxodo|40,Levítico|27,Números|36,Deuteronômio|34,Josué|24,Juízes|21,Rute|4,1 Samuel|31,2 Samuel|24,1 Reis|22,2 Reis|25,1 Crônicas|29,2 Crônicas|36,Esdras|10,Neemias|13,Ester|10,Jó|42,Salmos|150,Provérbios|31,Eclesiastes|12,Cânticos|8,Isaías|66,Jeremias|52,Lamentações|5,Ezequiel|48,Daniel|12,Oseias|14,Joel|3,Amós|9,Obadias|1,Jonas|4,Miqueias|7,Naum|3,Habacuque|3,Sofonias|3,Ageu|2,Zacarias|14,Malaquias|4,Mateus|28,Marcos|16,Lucas|24,João|21,Atos|28,Romanos|16,1 Coríntios|16,2 Coríntios|13,Gálatas|6,Efésios|6,Filipenses|4,Colossenses|4,1 Tessalonicenses|5,2 Tessalonicenses|3,1 Timóteo|6,2 Timóteo|4,Tito|3,Filemom|1,Hebreus|13,Tiago|5,1 Pedro|5,2 Pedro|3,1 João|5,2 João|1,3 João|1,Judas|1,Apocalipse|22".split(',').map(x=>x.split('|')).map(x=>[x[0],+x[1]]);
+const G=[['Lei',0,5],['Históricos',5,17],['Poéticos',17,22],['Profetas maiores',22,27],['Profetas menores',27,39],['Evangelhos e Atos',39,44],['Cartas de Paulo',44,57],['Demais cartas e Apocalipse',57,66]];
+const M='janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro'.split(','),S='domingo,segunda,terça,quarta,quinta,sexta,sábado'.split(',');
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+const by=new Map(P.map(p=>[p[0],p]));
+const id=q=>q[0]+'.'+q[1]+'-'+q[2]+(q[3]?'v'+q[3]:'');
+const nome=q=>{const[n,t]=B[q[0]],s=q[0]==18?'Salmo':n;return q[3]?s+' '+q[1]+':'+q[3]:t==1?n:s+(q[0]==18&&q[2]>q[1]?'s':'')+' '+q[1]+(q[2]>q[1]?(q[2]==q[1]+1?' e ':' a ')+q[2]:'')};
+const peso=q=>q[3]?.25:q[2]-q[1]+1;
+const INI='2027-01-01',FIM='2027-12-31',clamp=s=>s<INI?INI:s>FIM?FIM:s;
+const hoje=()=>iso(new Date());
+let done={},cur=clamp(hoje()),mes=dt(cur).getMonth(),ref=null,pronto=false,sujo=false,gravando=false,meu={},guarda=true;
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){guarda=false}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(done));guarda=true}catch(e){guarda=false}};
+const msg=t=>$('save').textContent=t;
+const soAqui=()=>msg(guarda?'Progresso salvo neste aparelho':'Este navegador não está guardando o progresso. Abra o link no Chrome ou no Safari.');
+const tem=q=>!!done[id(q)],feito=p=>p[2].every(tem);
+
+// Flores: cada camada é [pétalas, largura, comprimento, cor, forma, giro]
+const FL=[
+ [[5,.84,1,'r1']],[[8,.5,1,'r2'],[5,.5,.62,'r1',0,.5]],[[5,.8,1,'cr']],[[7,.56,1,'ma']],
+ [[5,.84,1,'r2']],[[10,.42,1,'cr'],[7,.34,.6,'r1',0,.5]],[[6,.68,1,'r1']],[[5,.84,1,'ma'],[5,.5,.6,'r1',0,.5]],
+ [[7,.56,1,'cr']],[[5,.84,1,'r2'],[5,.56,.64,'r1',0,.5]],[[10,.42,1,'r1']],[[5,.84,1,'ro'],[5,.56,.64,'r2',0,.5]]];
+const TIN={r1:['#C98480','#EBB9B0','#DB9C94'],r2:['#A85F60','#D99A93','#C47E7A'],cr:['#D9AE9A','#FBEFE2','#EBCDBD'],ma:['#8E5B66','#CFA0A4','#B27C85'],ro:['#8A4347','#C77C78','#A85A5B']};
+const tintas=R=>'<defs>'+Object.entries(TIN).map(([k,c])=>`<radialGradient id="${k}${R}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R}"><stop offset=".12" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')+'</defs>';
+const petala=(w,l)=>`M0 0C${-w*.7} ${-l*.35} ${-w*1.05} ${-l*.95} ${-w*.22} ${-l*.98}Q0 ${-l*.88} ${w*.22} ${-l*.98}C${w*1.05} ${-l*.95} ${w*.7} ${-l*.35} 0 0`;
+const flor=(i,R,g=R)=>FL[i].map(([n,w,l,c,f,o])=>`<g fill="url(#${c}${g})" stroke="#6B4036" stroke-opacity=".5" stroke-width=".8">`+Array.from({length:n},(_,k)=>`<path d="${petala(w*R*.8,l*R*(k%2?.95:1))}M0 ${-l*R*.3}L0 ${-l*R*.7}" transform="rotate(${((k+(o||0))*360/n+i*13).toFixed(1)})"/>`).join('')+'</g>').join('');
+const parte=i=>{let a=0,b=0;for(const p of P)if(+p[0].slice(5,7)==i+1)for(const q of p[2]){a+=peso(q);if(tem(q))b+=peso(q)}return a?b/a:0};
+const folha=(x,y,s,a,c)=>`<path d="M0 0C${s*.3} ${-s*.45} ${s*.8} ${-s*.4} ${s} 0C${s*.7} ${s*.25} ${s*.3} ${s*.2} 0 0" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+let larg=0;
+function jardim(){
+  const s=$('jardim'),W=s.clientWidth||360,est=W<640,H=est?Math.min(330,W*.86):320;larg=W;
+  const R=est?W/7.4:W/16.5;
+  const pos=est?[[.13,.22],[.38,.15],[.63,.19],[.87,.17],[.2,.47],[.46,.42],[.72,.46],[.88,.45],[.11,.72],[.33,.7],[.59,.7],[.82,.73]]
+    :[[.05,.52],[.125,.24],[.21,.56],[.29,.26],[.375,.6],[.455,.24],[.54,.52],[.625,.22],[.705,.55],[.785,.26],[.87,.56],[.95,.3]];
+  let a=tintas(100),b='',c='';
+  for(let k=0,n=est?9:22;k<n;k++){const x=W*(k+.5)/n,y=H*(.1+.5*((k*7)%5)/5);
+    a+=`<path d="M${x} ${H}Q${x+8} ${(y+H)/2} ${x} ${y}" stroke="#B3AE92" stroke-width="2" fill="none"/>`;
+    for(let j=0;j<4;j++){const yy=y+j*15,d=j%2?1:-1;a+=j?folha(x,yy,20,d>0?-30:210,'#B3AE92'):`<circle cx="${x}" cy="${y}" r="4" fill="#D99A93"/>`}}
+  pos.forEach(([px,py],i)=>{const x=W*px,y=H*py,bx=W/2+(x-W/2)*.8,mx=(x+bx)/2+(i%2?10:-10),my=(y+H)/2;
+    b+=`<path d="M${bx} ${H}Q${mx} ${my} ${x} ${y}" stroke="#7C7358" stroke-width="2.2" fill="none"/>`+folha(mx,my,R*.95,-35,'#8A8567')+folha(mx,my+14,R*.95,215,'#9C9778');
+    const v=parte(i),m=M[i].slice(0,3);
+    c+=`<g data-m="${i}" transform="translate(${x} ${y})"><title>${M[i]}: ${Math.floor(v*100)}% lido</title><g transform="scale(${(R*(.72+.22*v)/100).toFixed(3)})">${flor(i,100)}</g><circle r="17" fill="#FFF8EA" stroke="#6B4036" stroke-opacity=".45"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#54362F">${m}</text>${v>=1?`<image href="borboleta.png" x="4" y="${-R-14}" width="${R*1.05}" height="${R*1.05}"/>`:''}</g>`});
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';s.innerHTML=a+b+c;
+}
+const caixa=q=>`<label class="r"><input type="checkbox" data-q="${id(q)}" ${tem(q)?'checked':''}><span>${nome(q)}</span></label>`;
+const longo=s=>{const d=dt(s);return S[d.getDay()]+', '+d.getDate()+' de '+M[d.getMonth()]};
+const carimbo=s=>{const d=dt(s);return `<svg width="132" height="72" viewBox="0 0 132 72" aria-hidden="true" fill="none" stroke="#A55659" stroke-width="1.6"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="27"/>${[20,29,38,47].map(y=>`<path d="M72 ${y}q7 -6 14 0t14 0t14 0t14 0"/>`).join('')}<g fill="#A55659" stroke="none" text-anchor="middle" font-weight="800"><text x="36" y="35" font-size="16">LIDO</text><text x="36" y="50" font-size="13">${d.getDate()} ${M[d.getMonth()].slice(0,3)}</text></g></svg>`};
+const fimdia=()=>{const p=by.get(cur),f=$('dia').querySelector('.fim');if(f)f.hidden=!(p&&feito(p))};
+function dia(){
+  const p=by.get(cur),h=hoje(),t=longo(cur);
+  $('dia').innerHTML=`<h2>${t[0].toUpperCase()+t.slice(1)}</h2>`+(p?`<p class="m">${cur==h?'Leitura de hoje, c':'C'}erca de ${p[1]} minutos</p>`+p[2].map(caixa).join('')+`<p class="fim" hidden>${carimbo(cur)}Leitura do dia completa</p>`:'<p class="m">Dia livre. Descanse ou coloque uma leitura em dia.</p>');
+  fimdia();
+  $('ant').disabled=cur<=INI;$('prox').disabled=cur>=FIM;$('hj').textContent=h<INI?'Primeiro dia':h>FIM?'Último dia':'Hoje';
+  $('aviso').textContent=h<INI?'O plano começa na sexta-feira, 1º de janeiro de 2027.':'';
+}
+const COR=['#A85F60','#6F6A4C','#7A5348','#94586A'];
+function estante(){
+  const f=B.map((b,i)=>L.has(i)?b[1]:0);
+  for(const p of P)for(const q of p[2])if(tem(q))f[q[0]]+=peso(q);
+  const c=f.reduce((a,b)=>a+b,0),n=B.filter((b,i)=>f[i]>=b[1]).length;
+  $('num').innerHTML=`<b>${n}</b> de 66 livros completos, <b>${Math.floor(c/1189*100)}%</b> dos capítulos`;
+  $('livros').innerHTML=G.map((g,j)=>`<div class="gr" style="--c:${COR[j%4]}"><h3>${g[0]}</h3><div class="pr">`+B.slice(g[1],g[2]).map((b,k)=>{const v=f[g[1]+k]/b[1]*100;return `<div class="lv" role="img" aria-label="${b[0]}: ${Math.floor(v)}%" style="width:${Math.round(24+b[1]*.32)}px"><span>${b[0]}</span><i style="height:${v}%"></i><span class="c" style="clip-path:inset(0 0 ${100-v}% 0)">${b[0]}</span></div>`}).join('')+'</div></div>').join('');
+}
+function pend(){
+  const h=hoje(),a=[];for(const p of P){if(p[0]>=h)break;for(const q of p[2])if(!tem(q))a.push(q)}
+  $('atraso').hidden=!a.length&&!antes;
+  $('pend').innerHTML=a.slice(0,6).map(caixa).join('')+(a.length>6?`<p>Depois destas, há mais ${a.length-6}.</p>`:'');
+  if($('tudo')){$('tudo').hidden=!a.length;$('volta').hidden=!antes}
+}
+function lista(){
+  const x=$('meses').scrollLeft;
+  $('meses').innerHTML=M.map((m,i)=>{const v=parte(i);return `<button data-m="${i}" aria-pressed="${i==mes}"><svg width="44" height="44" viewBox="-22 -22 44 44" aria-hidden="true"><circle r="22" fill="#F3DCD2"/><g transform="scale(${(.14+.07*v).toFixed(3)})">${flor(i,100)}</g><circle r="4" fill="#FFF8EA"/></svg>${m[0].toUpperCase()+m.slice(1)}<small>${Math.floor(v*100)}%</small></button>`}).join('');
+  $('meses').scrollLeft=x;
+  const h=hoje();
+  $('lista').innerHTML=P.filter(p=>+p[0].slice(5,7)==mes+1).map(p=>{const d=dt(p[0]);return `<button data-d="${p[0]}" class="${p[0]==h?'now':''}"><span class="d">${S[d.getDay()].slice(0,3)}, ${d.getDate()}</span><span>${p[2].map(nome).join('; ')}</span><span class="ok">${feito(p)?'Lido':''}</span></button>`}).join('');
+}
+let antes=null;
+const tudo=()=>{dia();estante();pend();lista();jardim()};
+async function gravar(){
+  if(!CONTA){soAqui();return}
+  if(!ref||!pronto||gravando||!sujo)return;
+  gravando=true;sujo=false;msg('Salvando...');
+  try{await ref.set({done:{...done}});msg('Progresso salvo')}
+  catch(e){sujo=true;msg('Não salvou. Tentando de novo.');setTimeout(gravar,8000);gravando=false;return}
+  gravando=false;if(sujo)gravar();
+}
+document.addEventListener('change',e=>{const k=e.target.dataset.q;if(!k)return;
+  if(e.target.checked)done[k]=1;else delete done[k];
+  meu[k]=e.target.checked;antes=null;local();sujo=true;
+  document.querySelectorAll(`[data-q="${k}"]`).forEach(x=>x.checked=e.target.checked);
+  estante();lista();jardim();fimdia();
+  if(!e.target.closest('#pend'))pend();
+  gravar()});
+const ir=s=>{cur=clamp(s);const m=dt(cur).getMonth();dia();if(m!=mes){mes=m;lista()}};
+const anda=n=>{const d=dt(cur);d.setDate(d.getDate()+n);ir(iso(d))};
+const verMes=()=>{const b=$('meses').children[mes];$('meses').scrollLeft=b.offsetLeft-$('meses').offsetLeft-16};
+$('ant').onclick=()=>anda(-1);$('prox').onclick=()=>anda(1);$('hj').onclick=()=>ir(hoje());
+$('meses').onclick=e=>{const b=e.target.closest('button');if(b){mes=+b.dataset.m;lista()}};
+$('jardim').onclick=e=>{const g=e.target.closest('g[data-m]');if(g){mes=+g.dataset.m;lista();verMes();$('ano').scrollIntoView()}};
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b){ir(b.dataset.d);$('dia').scrollIntoView({block:'center'})}};
+tudo();verMes();
+const ro=new ResizeObserver(()=>{if($('jardim').clientWidth!=larg)jardim()});ro.observe($('jardim'));
+let visto=hoje();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hoje()!=visto){visto=hoje();cur=clamp(visto);mes=dt(cur).getMonth();tudo()}});
+const IDS=P.flatMap(p=>p[2].map(id));
+const codigo=()=>{const a=new Uint8Array(Math.ceil(IDS.length/8));IDS.forEach((k,i)=>{if(done[k])a[i>>3]|=1<<(i&7)});return 'FL1-'+btoa(String.fromCharCode(...a))};
+$('tudo').onclick=()=>{antes={...done};const h=hoje();for(const p of P){if(p[0]>=h)break;for(const q of p[2])done[id(q)]=1}local();soAqui();tudo()};
+$('volta').onclick=()=>{done=antes;antes=null;local();soAqui();tudo()};
+$('copiar').onclick=async()=>{const c=$('cod');c.value=codigo();try{await navigator.clipboard.writeText(c.value);$('cmsg').textContent='Código copiado.'}catch(e){c.focus();c.select();$('cmsg').textContent='Código selecionado. Toque em Copiar no menu do aparelho.'}};
+$('rest').onclick=()=>{try{const t=$('cod').value.trim();if(!t.startsWith('FL1-'))throw 0;const s=atob(t.slice(4));if(s.length!=Math.ceil(IDS.length/8))throw 0;let n=0;IDS.forEach((k,i)=>{if(s.charCodeAt(i>>3)>>(i&7)&1&&!done[k]){done[k]=1;n++}});antes=null;local();soAqui();tudo();$('cmsg').textContent=n==1?'1 leitura restaurada.':n+' leituras restauradas.'}catch(e){$('cmsg').textContent='Esse código não está completo. Confira e cole de novo.'}};
+local();soAqui();
+// Ícone na tela inicial e uso sem internet
+{
+const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,s=$('instalar'),K=KEY+'-icone';
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let dispensou=false,pedido=null;try{dispensou=localStorage.getItem(K)=='nao'}catch(e){}
+s.hidden=app||dispensou;$('icios').hidden=!ios;$('icand').hidden=ios;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;$('icsim').hidden=false;$('icand').hidden=true});
+$('icsim').onclick=async()=>{if(!pedido)return;const p=pedido;pedido=null;p.prompt();await p.userChoice;$('icsim').hidden=true;$('icand').hidden=false};
+addEventListener('appinstalled',()=>{s.hidden=true});
+$('icnao').onclick=()=>{s.hidden=true;try{localStorage.setItem(K,'nao')}catch(e){}};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+}
+</script></body></html>
