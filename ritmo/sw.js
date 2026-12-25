@@ -1,5 +1,5 @@
 // Ritmo: abre sem internet. Cada página só mexe no próprio cache.
-const PRE='ritmo-',CACHE=PRE+'222d5bd30d',ARQ=["./", "borboleta.png", "cormorant.woff2", "fundo.jpg", "icone-180.png", "icone-192.png", "icone-512.png", "icone-mascara.png", "manifest.webmanifest", "mulish.woff2", "vibes.woff2"];
+const PRE='ritmo-',CACHE=PRE+'5f31f47280',ARQ=["./", "borboleta.png", "cormorant.woff2", "fundo.jpg", "icone-180.png", "icone-192.png", "icone-512.png", "icone-mascara.png", "manifest.webmanifest", "mulish.woff2", "vibes.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQ.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(PRE)&&n!=CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
