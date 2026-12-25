@@ -1,5 +1,5 @@
 // Semeando a Palavra: abre sem internet. Cada plano só mexe no próprio cache.
-const PRE='semeando-',CACHE=PRE+'0f9386d931',ARQ=["./", "brasao.png", "icone-180.png", "icone-192.png", "icone-512.png", "icone-mascara.png", "manifest.webmanifest", "outfit.woff2", "pomba.png"];
+const PRE='semeando-',CACHE=PRE+'f06e3e2df8',ARQ=["./", "brasao.png", "icone-180.png", "icone-192.png", "icone-512.png", "icone-mascara.png", "manifest.webmanifest", "outfit.woff2", "pomba.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQ.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(PRE)&&n!=CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -89,7 +89,7 @@ label.r:has(:checked) span{text-decoration:line-through;color:var(--mut)}
 <li>Os livros de Provérbios, Eclesiastes, Cânticos e Jó vêm depois de 1 Reis. Os profetas vêm depois de 2 Reis, em ordem próxima da cronológica. Crônicas, Esdras, Ester e Neemias ficam para o fim do ano. A data de Joel e a de Obadias são discutidas.</li>
 <li>Cada dia leva de 10 a 15 minutos, em uma estimativa de cerca de 180 palavras por minuto. Qualquer tradução serve.</li>
 <li>Cada mês tem uma flor no jardim, que abre conforme você marca as leituras. Quando o mês fica completo, uma borboleta pousa nela.</li></ul></section>
-<section class="band" id="copia"><h2>Guarde seu progresso</h2><p>As marcações ficam só neste aparelho e neste navegador. Para trocar de celular ou ter uma cópia, copie o código e guarde em uma mensagem para você mesma. No outro aparelho, cole o código aqui e toque em Restaurar. O código da página antiga, a do Claude, também funciona aqui.</p><label for="cod">Código do progresso</label><textarea id="cod" autocomplete="off" spellcheck="false"></textarea><div class="nav"><button id="copiar" class="cheio">Copiar código</button><button id="rest">Restaurar</button></div><p id="cmsg" role="status"></p></section>
+<section class="band" id="copia"><h2>Guarde seu progresso</h2><p>As marcações ficam só neste aparelho e neste navegador. Para trocar de celular ou ter uma cópia, copie o código e guarde em uma mensagem para você mesma. No outro aparelho, cole o código aqui e toque em Restaurar. O código da página antiga, a do Claude, também funciona aqui.</p><p>Para sabermos quantas pessoas participam, a página conta as aberturas com o GoatCounter, sem cookies. Seu nome e as leituras que você marca não são enviados.</p><label for="cod">Código do progresso</label><textarea id="cod" autocomplete="off" spellcheck="false"></textarea><div class="nav"><button id="copiar" class="cheio">Copiar código</button><button id="rest">Restaurar</button></div><p id="cmsg" role="status"></p></section>
 <section class="band" id="verso"><p>"Seca-se a erva, e cai a sua flor, mas a palavra de nosso Deus permanece eternamente."</p><cite>Isaías 40:8</cite></section>
 <script>
 {
@@ -220,5 +220,21 @@ $('icnao').onclick=()=>{s.hidden=true;try{localStorage.setItem(K,'nao')}catch(e)
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+// Contador de pessoas (GoatCounter, conta semeando2027). Envia só a abertura: uma vez por dia por aparelho,
+// e um aviso único na primeira vez do aparelho. Nenhuma leitura marcada é enviada.
+// ns=true: não junta pessoas que usam a mesma rede; a repetição já é evitada aqui.
+try{
+const K=KEY+'-visita',APP='florescer',NOME='Florescer';let indo=false;
+const ler=()=>JSON.parse(localStorage.getItem(K)||'{}'),grava=v=>localStorage.setItem(K,JSON.stringify(v));
+const manda=async q=>(await fetch('https://semeando2027.goatcounter.com/count?'+new URLSearchParams({...q,ns:'true',rnd:Math.random().toString(36).slice(2)}),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})).ok;
+const conta=async()=>{
+  if(indo||document.hidden||!navigator.onLine)return;indo=true;
+  try{let v=ler();grava(v);const h=hoje();
+    if(v.dia!=h&&await manda({p:'/'+APP,t:NOME+': pessoas no dia'})){v={...ler(),dia:h};grava(v)}
+    if(!v.novo&&await manda({p:APP+'-pessoas',t:NOME+': total de pessoas',e:'true'}))grava({...ler(),novo:1});
+  }catch(e){}
+  indo=false};
+if(location.hostname=='duartegama26-gif.github.io'&&!navigator.webdriver){conta();addEventListener('online',conta);document.addEventListener('visibilitychange',conta)}
+}catch(e){}
 }
 </script></body></html>

@@ -82,7 +82,7 @@ label.r:has(:checked) span{text-decoration:line-through;color:var(--mut)}
 <li>Cada dia leva de 10 a 15 minutos, em uma estimativa de cerca de 180 palavras por minuto. Qualquer tradução serve.</li>
 <li>Cada mês tem uma espiga no alto da página. Os grãos ficam dourados conforme você marca as leituras, e uma pomba aparece quando o mês fica completo.</li>
 <li>Quem começar depois de 1º de janeiro pode seguir a leitura do dia e deixar as anteriores para depois, ou usar o botão "Marcar tudo até ontem como lido".</li></ul></section>
-<section class="band" id="copia"><h2>Guarde seu progresso</h2><p>As marcações ficam só neste aparelho e neste navegador. Se você abriu o link pelo WhatsApp, passe para o Chrome ou o Safari antes de começar e use sempre o mesmo. Para trocar de celular ou ter uma cópia, copie o código e guarde em uma mensagem sua. No outro aparelho, cole o código aqui e toque em Restaurar. O código da página antiga, a do Claude, também funciona aqui.</p><label for="cod">Código do progresso</label><textarea id="cod" autocomplete="off" spellcheck="false"></textarea><div class="nav"><button id="copiar" class="cheio">Copiar código</button><button id="rest">Restaurar</button></div><p id="cmsg" role="status"></p></section>
+<section class="band" id="copia"><h2>Guarde seu progresso</h2><p>As marcações ficam só neste aparelho e neste navegador. Se você abriu o link pelo WhatsApp, passe para o Chrome ou o Safari antes de começar e use sempre o mesmo. Para trocar de celular ou ter uma cópia, copie o código e guarde em uma mensagem sua. No outro aparelho, cole o código aqui e toque em Restaurar. O código da página antiga, a do Claude, também funciona aqui.</p><p>Para sabermos quantas pessoas participam, a página conta as aberturas com o GoatCounter, sem cookies. Seu nome e as leituras que você marca não são enviados.</p><label for="cod">Código do progresso</label><textarea id="cod" autocomplete="off" spellcheck="false"></textarea><div class="nav"><button id="copiar" class="cheio">Copiar código</button><button id="rest">Restaurar</button></div><p id="cmsg" role="status"></p></section>
 <section class="band" id="verso"><svg class="onda b" viewBox="0 0 853 640" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H712C640 120 540 195 430 245C250 325 90 440 0 625Z" fill="#00489E"/><path d="M0 0H472C390 150 230 330 0 422Z" fill="#0053B0"/></svg><img src="pomba.png" width="241" height="163" alt=""><p>"A semente é a palavra de Deus."</p><cite>Lucas 8:11</cite></section>
 <script>
 {
@@ -199,5 +199,21 @@ $('icnao').onclick=()=>{s.hidden=true;try{localStorage.setItem(K,'nao')}catch(e)
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+// Contador de pessoas (GoatCounter, conta semeando2027). Envia só a abertura: uma vez por dia por aparelho,
+// e um aviso único na primeira vez do aparelho. Nenhuma leitura marcada é enviada.
+// ns=true: não junta pessoas que usam a mesma rede; a repetição já é evitada aqui.
+try{
+const K=KEY+'-visita',APP='semeando',NOME='Semeando a Palavra';let indo=false;
+const ler=()=>JSON.parse(localStorage.getItem(K)||'{}'),grava=v=>localStorage.setItem(K,JSON.stringify(v));
+const manda=async q=>(await fetch('https://semeando2027.goatcounter.com/count?'+new URLSearchParams({...q,ns:'true',rnd:Math.random().toString(36).slice(2)}),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})).ok;
+const conta=async()=>{
+  if(indo||document.hidden||!navigator.onLine)return;indo=true;
+  try{let v=ler();grava(v);const h=hoje();
+    if(v.dia!=h&&await manda({p:'/'+APP,t:NOME+': pessoas no dia'})){v={...ler(),dia:h};grava(v)}
+    if(!v.novo&&await manda({p:APP+'-pessoas',t:NOME+': total de pessoas',e:'true'}))grava({...ler(),novo:1});
+  }catch(e){}
+  indo=false};
+if(location.hostname=='duartegama26-gif.github.io'&&!navigator.webdriver){conta();addEventListener('online',conta);document.addEventListener('visibilitychange',conta)}
+}catch(e){}
 }
 </script></body></html>
