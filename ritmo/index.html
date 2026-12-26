@@ -347,7 +347,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
   <div class="cap"><h2 class="mt" id="cal-m"></h2><div class="mnav"><button class="ghost" id="cal-prev" aria-label="Mês anterior">‹</button><button class="ghost" id="cal-next" aria-label="Próximo mês">›</button></div></div>
   <div class="cal-h"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
   <div class="cal" id="cal"></div>
-  <p class="small gst" id="g-st">Buscando seu Google Agenda...</p>
+  <div class="gst" id="g-st"></div>
  </div>
  <div class="card">
   <h2 class="mt" id="cal-d" style="font-size:24px;margin-bottom:8px"></h2>
@@ -499,7 +499,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
    <input id="b-d" type="date" aria-label="Vencimento">
    <select id="b-r" aria-label="Repetir"><option value="m">Todo mês</option><option value="">Só uma vez</option></select>
    <input id="b-acc" list="l-acc" placeholder="Pagar com" autocomplete="off" aria-label="Conta para pagar">
-   <label class="sens full hide" for="b-g" style="margin-top:4px">Lembrar no Google Agenda <input type="checkbox" class="sw" id="b-g"></label>
+   <label class="sens full hide" id="b-gl" for="b-g" style="margin-top:4px">Lembrar no Google Agenda <input type="checkbox" class="sw" id="b-g"></label>
    <button class="primary full">Salvar conta</button>
   </form></details>
   <p class="small" id="b-msg" style="margin:8px 0 0"></p>
@@ -722,10 +722,11 @@ function ligarConta(){
  $('en-google').onclick=async()=>{if(!nuvem){$('en-msg').textContent=ERRO['auth/network-request-failed'];return}$('en-msg').textContent='';try{await nuvem.entrar()}catch(e){$('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
  nuvem=window.nuvem;if(!nuvem)return;
  $('ct-entrar').onclick=async()=>{$('ct-msg').textContent='';try{await nuvem.entrar()}catch(e){$('ct-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
- $('ct-sair').onclick=async()=>{$('ct-msg').textContent='Saindo...';try{if(levar.size)throw 0;await nuvem.sair();location.reload()}catch(e){$('ct-msg').textContent='Ainda há anotações que não subiram para a sua conta. Conecte à internet e tente sair de novo.'}};
+ $('ct-sair').onclick=async()=>{$('ct-msg').textContent='Saindo...';try{if(levar.size)throw 0;await nuvem.sair();gLimpa();location.reload()}catch(e){$('ct-msg').textContent='Ainda há anotações que não subiram para a sua conta. Conecte à internet e tente sair de novo.'}};
  nuvem.aoMudarPessoa(p=>{
   telaConta(p);if(parar){parar();parar=null}
   if(p){escolha('conta');entrada(false)}else if(escolhida()!=='sem'){escolha('');entrada(true)}
+  if(!p)gLimpa();
   if(!p){if(mode==='conta'){mode='local';items.clear();loadLocal();render()}return}
   mode='conta';levar=new Map(items);estado='Carregando sua conta...';render();
   const daConta=new Map();let subindo=false;
@@ -1035,49 +1036,60 @@ $('f-bill').onsubmit=async e=>{e.preventDefault();const t=$('b-t').value.trim(),
  const b={id:uid(),k:'bill',t,v,date,rep:rp,acc:$('b-acc').value.trim(),paid:{},at:Date.now()};put(b);
  $('b-t').value='';$('b-v').value='';$('b-msg').textContent='Conta salva.';
  if($('b-g').checked){
-  if(!mcp){$('b-msg').textContent='Conta salva. O Google Agenda não está disponível agora.';return}
   const nd=new Date(date+'T12:00');nd.setDate(nd.getDate()+1);const d=+date.slice(8);
-  const inp={summary:'Vence: '+t+' · '+brl(v),startTime:date+'T00:00:00',endTime:dayKey(nd)+'T00:00:00',allDay:true,overrideReminders:[{method:'popup',minutes:900}]};
-  if(rp)inp.recurrenceData=[d>28?'RRULE:FREQ=MONTHLY;BYMONTHDAY=-1':'RRULE:FREQ=MONTHLY'];
+  const inp={summary:'Vence: '+t+' · '+brl(v),start:{date},end:{date:dayKey(nd)},reminders:{useDefault:false,overrides:[{method:'popup',minutes:900}]}};
+  if(rp)inp.recurrence=[d>28?'RRULE:FREQ=MONTHLY;BYMONTHDAY=-1':'RRULE:FREQ=MONTHLY'];
   $('b-msg').textContent='Conta salva. Marcando no Google Agenda...';
-  try{await mcp.callTool('Google Calendar','create_event',inp);put({...items.get(b.id)||b,g:true});$('b-msg').textContent='Conta salva e marcada no Google Agenda, com lembrete na véspera.'}
+  try{if(!gToken())await gConectar();await gApi('calendars/primary/events',{},inp);put({...items.get(b.id)||b,g:true});$('b-msg').textContent='Conta salva e marcada no Google Agenda, com lembrete na véspera.'}
   catch(x){$('b-msg').textContent='Conta salva no Ritmo, mas não consegui marcar no Google Agenda agora.'}
  }};
 
 /* ---------- agenda ---------- */
 let calY=new Date().getFullYear(),calM=new Date().getMonth(),sel=dayKey();
 const occurs=(e,k)=>e.date===k||(e.rep==='w'&&k>e.date&&new Date(e.date+'T12:00').getDay()===new Date(k+'T12:00').getDay());
-const CALS=[null];
-const gDays=new Map(),gMonths=new Map();let mcp=null,gErr='',gAt=0;
+// Google Agenda: a autorização dura cerca de uma hora; o que já foi lido fica guardado neste aparelho
+const GK='ritmo-gcal',gDays=new Map(),gMonths=new Map();let gErr='',gAt=0,gLigada=false,gTok=null;
+const gToken=()=>gTok&&gTok.ate>Date.now()?gTok.t:null;
+const gErroTxt={sair:'A autorização venceu. Toque em Atualizar agenda.',permissao:'Faltou permissão. Toque de novo e deixe marcadas as opções da agenda.',desligada:'O Google Agenda ainda não está liberado no Ritmo.',limite:'Muitas consultas seguidas. Tente daqui a pouco.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-mismatch':'Escolha a mesma conta Google com que você entrou no Ritmo.'};
+const gDiz=e=>gErroTxt[e&&e.code]??ERRO[e&&e.code]??'Não consegui ler o Google Agenda agora.';
+async function gApi(rota,q,corpo){
+ const r=await fetch('https://www.googleapis.com/calendar/v3/'+rota+'?'+new URLSearchParams(q),{method:corpo?'POST':'GET',headers:{Authorization:'Bearer '+gToken(),...(corpo?{'Content-Type':'application/json'}:{})},body:corpo?JSON.stringify(corpo):undefined});
+ if(r.ok)return r.json();
+ let m='';try{m=JSON.stringify(await r.json())}catch(e){}
+ if(r.status===401)gTok=null;
+ throw{code:r.status===401?'sair':r.status===429||/rateLimit/i.test(m)?'limite':/accessNotConfigured|SERVICE_DISABLED/.test(m)?'desligada':r.status===403?'permissao':'falhou'}}
+async function gConectar(){gTok=await nuvem.agenda();gLigada=true;gGuarda()}
+function gGuarda(){try{localStorage.setItem(GK,JSON.stringify({at:gAt,dias:[...gDays]}))}catch(e){}}
+function gAbre(){try{const g=JSON.parse(localStorage.getItem(GK));if(!g)return;gLigada=true;gAt=g.at;g.dias.forEach(([k,v])=>gDays.set(k,v))}catch(e){}}
+function gLimpa(){gTok=null;gLigada=false;gAt=0;gErr='';gDays.clear();gMonths.clear();try{localStorage.removeItem(GK)}catch(e){}}
+async function gAtualiza(){gErr='';try{if(!gToken())await gConectar();gMonths.clear();const d=new Date();await Promise.all([loadG(d.getFullYear(),d.getMonth()),loadG(calY,calM)])}catch(e){gErr=gDiz(e)}render()}
 const billsOn=k=>all('bill').filter(b=>dueFor(b,k.slice(0,7))===k).map(b=>({id:'b'+b.id,t:'Vence: '+b.t+' · '+brl(b.v),h:'',bill:1,paid:!!(b.paid||{})[k.slice(0,7)]}));
 const evsOn=k=>[...all('event').filter(e=>occurs(e,k)),...billsOn(k),...(gDays.get(k)||[])].sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
-function addG(ev){
+function addG(ev,mk){
  if(/^Vence:/.test(ev.summary||''))return;
  const t=ev.summary||'(sem título)',link=/^https:\/\//.test(ev.htmlLink||'')?ev.htmlLink:'';
- if(ev.start&&ev.start.dateTime){const d=new Date(ev.start.dateTime);const k=dayKey(d);(gDays.get(k)||gDays.set(k,[]).get(k)).push({id:'g'+ev.id,t,h:pad(d.getHours())+':'+pad(d.getMinutes()),g:1,link})}
- else if(ev.start&&ev.start.date){let d=new Date(ev.start.date+'T12:00');const e=new Date((ev.end&&ev.end.date||ev.start.date)+'T12:00');let n=0;do{const k=dayKey(d);(gDays.get(k)||gDays.set(k,[]).get(k)).push({id:'g'+ev.id+k,t,h:'',g:1,link});d.setDate(d.getDate()+1);n++}while(d<e&&n<40)}
+ if(ev.start&&ev.start.dateTime){const d=new Date(ev.start.dateTime);const k=dayKey(d);if(k.startsWith(mk))(gDays.get(k)||gDays.set(k,[]).get(k)).push({id:'g'+ev.id,t,h:pad(d.getHours())+':'+pad(d.getMinutes()),g:1,link})}
+ else if(ev.start&&ev.start.date){let d=new Date(ev.start.date+'T12:00');const e=new Date((ev.end&&ev.end.date||ev.start.date)+'T12:00');let n=0;do{const k=dayKey(d);if(k.startsWith(mk))(gDays.get(k)||gDays.set(k,[]).get(k)).push({id:'g'+ev.id+k,t,h:'',g:1,link});d.setDate(d.getDate()+1);n++}while(d<e&&n<40)}
 }
+let gCals=null;
 async function loadG(y,m){
- const mk=y+'-'+pad(m+1);if(!mcp||gMonths.get(mk)==='ok'||gMonths.get(mk)==='busy')return;
+ const mk=y+'-'+pad(m+1);if(!gToken()||gMonths.get(mk)==='ok'||gMonths.get(mk)==='busy')return;
  gMonths.set(mk,'busy');
- const ny=m===11?y+1:y,nm=m===11?1:m+2;
  try{
-  const evs=[],seenIds=new Set();let okCals=0,lastErr=null;
-  for(const cal of CALS){let tok,pages=0;
-   try{do{const inp={startTime:mk+'-01T00:00:00',endTime:ny+'-'+pad(nm)+'-01T00:00:00',orderBy:'startTime',pageSize:250};if(cal)inp.calendarId=cal;if(tok)inp.pageToken=tok;
-    const r=await mcp.callTool('Google Calendar','list_events',inp);const p=r&&r.payload||{};
-    (p.events||[]).forEach(e=>{if(e.status!=='cancelled'&&!seenIds.has(e.id)){seenIds.add(e.id);evs.push(e)}});tok=p.nextPageToken;pages++}while(tok&&pages<5);okCals++}
-   catch(x){lastErr=x}}
-  if(!okCals)throw lastErr||new Error('falhou');
-  for(const [k,v] of gDays)if(k.startsWith(mk))gDays.delete(k);
-  evs.forEach(addG);gMonths.set(mk,'ok');gErr='';gAt=Date.now();
- }catch(e){gMonths.delete(mk);gErr=e&&e.code==='rate_limited'?'Muitas consultas seguidas. Tente daqui a pouco.':'Não consegui ler o Google Agenda agora.'}
+  // as mesmas agendas que a pessoa deixa visíveis no Google Agenda
+  gCals=gCals||((await gApi('users/me/calendarList',{maxResults:250})).items||[]).filter(c=>c.selected||c.primary).slice(0,20).map(c=>c.id);
+  const vistos=new Set(),evs=[];
+  const listas=await Promise.allSettled(gCals.map(async c=>{const l=[];let tok,n=0;
+   do{const p=await gApi('calendars/'+encodeURIComponent(c)+'/events',{timeMin:new Date(y,m,1).toISOString(),timeMax:new Date(y,m+1,1).toISOString(),singleEvents:true,orderBy:'startTime',maxResults:250,...(tok?{pageToken:tok}:{})});l.push(...(p.items||[]));tok=p.nextPageToken;n++}while(tok&&n<5);return l}));
+  if(listas.length&&listas.every(r=>r.status==='rejected'))throw listas[0].reason;
+  listas.forEach(r=>(r.value||[]).forEach(e=>{const u=(e.iCalUID||e.id)+JSON.stringify(e.start);if(e.status!=='cancelled'&&!vistos.has(u)){vistos.add(u);evs.push(e)}}));
+  for(const k of [...gDays.keys()])if(k.startsWith(mk))gDays.delete(k);
+  evs.forEach(e=>addG(e,mk));gMonths.set(mk,'ok');gErr='';gAt=Date.now();gGuarda();
+ }catch(e){gMonths.delete(mk);gErr=gDiz(e)}
  render();
 }
-(async()=>{
- if(!mcp){gErr='';setTimeout(render);return}
- const d=new Date();loadG(d.getFullYear(),d.getMonth());})();
-$('g-st').onclick=e=>{if(e.target.id==='g-retry'){gMonths.clear();loadG(calY,calM);const d=new Date();loadG(d.getFullYear(),d.getMonth())}};
+gAbre();
+$('g-st').onclick=e=>{if(e.target.id==='g-lig')gAtualiza();if(e.target.id==='g-ent')$('en-google').onclick()};
 const evRow=e=>`<li class="task"><span class="hr">${e.h?esc(e.h):'dia todo'}</span><div><div class="t">${esc(e.t)}${e.g?'<span class="gtag">Google</span>':''}${e.bill?'<span class="ctag">'+(e.paid?'paga':'conta')+'</span>':''}</div>${e.rep==='w'?'<div class="m">toda semana</div>':''}</div>${e.bill?'<span></span>':e.g?(e.link?`<a class="ga" href="${esc(e.link)}" target="_blank" rel="noopener">abrir</a>`:'<span></span>'):`<button class="x" data-del="${esc(e.id)}" aria-label="Apagar compromisso">✕</button>`}</li>`;
 $('cal-prev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}render();loadG(calY,calM)};
 $('cal-next').onclick=()=>{calM++;if(calM>11){calM=0;calY++}render();loadG(calY,calM)};
@@ -1091,7 +1103,10 @@ function renderCal(){
  $('cal').innerHTML=h;
  $('cal-d').textContent=new Date(sel+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  const ev=evsOn(sel);$('evs').innerHTML=ev.length?ev.map(evRow).join(''):'<li class="empty">Nada marcado neste dia.</li>';
- $('g-st').innerHTML=!mcp?'':gErr?esc(gErr)+' <button class="ghost" id="g-retry">Tentar de novo</button>':gAt?'Google Agenda atualizado às '+new Date(gAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Buscando seu Google Agenda...';
+ $('g-st').innerHTML=mode!=='conta'?'<p class="small">Quer ver aqui os compromissos do seu Google Agenda? Entre com sua conta Google.</p><button class="ghost" id="g-ent">Entrar com Google</button>'
+  :(gErr?'<p class="small">'+esc(gErr)+'</p>':'')+(gLigada?(gAt?'<p class="small">Google Agenda atualizado '+(dayKey(new Date(gAt))===tk?'hoje':'em '+new Date(gAt).toLocaleDateString('pt-BR',{day:'numeric',month:'numeric'}))+' às '+new Date(gAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.</p>':'')+'<button class="ghost" id="g-lig">Atualizar agenda</button>'
+  :'<p class="small">Veja aqui os compromissos do seu Google Agenda.</p><button class="ghost" id="g-lig">Conectar meu Google Agenda</button>');
+ $('b-gl').classList.toggle('hide',mode!=='conta'||!gLigada);
  const te=evsOn(tk);$('today-evs').innerHTML=te.length?te.map(evRow).join(''):'<li class="empty">Nada marcado para hoje.</li>';
 }
 
