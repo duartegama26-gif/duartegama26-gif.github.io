@@ -28,7 +28,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden],#copia [hidden]{display:none!important}
 </style>
-<script defer src="nuvem.js"></script>
+<script defer src="nuvem-5ea83149.js"></script>
 </head>
 <body>
 <style>
@@ -1051,7 +1051,7 @@ const occurs=(e,k)=>e.date===k||(e.rep==='w'&&k>e.date&&new Date(e.date+'T12:00'
 const GK='ritmo-gcal',gDays=new Map(),gMonths=new Map();let gErr='',gAt=0,gLigada=false,gTok=null;
 const gToken=()=>gTok&&gTok.ate>Date.now()?gTok.t:null;
 const gErroTxt={sair:'A autorização venceu. Toque em Atualizar agenda.',permissao:'Faltou permissão. Toque de novo e deixe marcadas as opções da agenda.',desligada:'O Google Agenda ainda não está liberado no Ritmo.',limite:'Muitas consultas seguidas. Tente daqui a pouco.','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/user-mismatch':'Escolha a mesma conta Google com que você entrou no Ritmo.'};
-const gDiz=e=>gErroTxt[e&&e.code]??ERRO[e&&e.code]??'Não consegui ler o Google Agenda agora.';
+const gDiz=e=>gErroTxt[e&&e.code]??ERRO[e&&e.code]??'Não consegui abrir o Google Agenda agora. Recarregue a página e tente de novo.'+(e&&(e.code||e.message)?' ('+String(e.code||e.message).slice(0,80)+')':'');
 async function gApi(rota,q,corpo){
  const r=await fetch('https://www.googleapis.com/calendar/v3/'+rota+'?'+new URLSearchParams(q),{method:corpo?'POST':'GET',headers:{Authorization:'Bearer '+gToken(),...(corpo?{'Content-Type':'application/json'}:{})},body:corpo?JSON.stringify(corpo):undefined});
  if(r.ok)return r.json();
