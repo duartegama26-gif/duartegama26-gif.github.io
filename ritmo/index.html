@@ -34,6 +34,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 <style>
 #entrada{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg);color:var(--ink);display:flex}
 #entrada[hidden]{display:none}
+.legal{font-size:14px;text-align:center}.legal a{color:inherit;display:inline-block;padding:8px 2px}#entrada p.legal{margin:14px 0 0}
 #entrada>div{margin:auto;width:min(420px,100%);box-sizing:border-box;padding:32px 24px;text-align:center}
 #entrada .selo{width:88px;height:88px;border-radius:20px}
 #entrada h1{font:500 40px/1.1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px}
@@ -47,6 +48,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
  <p>Seu dia, no seu passo.</p>
  <button class="primary" id="en-google">Entrar com Google</button>
  <button class="ghost" id="en-sem">Continuar sem conta</button>
+ <p class="legal">Ao continuar, você aceita os <a href="termos/">termos de uso</a> e a <a href="privacidade/">política de privacidade</a>.</p>
  <p class="small" style="margin:18px 0 0">Com a conta, suas anotações aparecem no celular, no tablet e no computador. Sem conta, ficam só neste aparelho, e você pode entrar depois em Mais.</p>
  <p class="small" id="en-msg" role="status"></p>
 </div></div>
@@ -296,6 +298,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
   </div>
   <p class="small" id="cmsg" role="status" style="margin-top:8px"></p>
  </div>
+ <p class="legal"><a href="sobre/">Sobre</a> · <a href="privacidade/">Privacidade</a> · <a href="termos/">Termos de uso</a></p>
 </section>
 
 <section class="view hide" id="v-foco">
