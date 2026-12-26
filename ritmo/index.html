@@ -26,7 +26,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 .hide{display:none!important}
 .small{font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden]{display:none!important}
+#instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden],#copia [hidden]{display:none!important}
 </style>
 <script defer src="nuvem.js"></script>
 </head>
@@ -280,11 +280,14 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
   <p class="small" id="ct-msg" role="status" style="margin:8px 0 0;overflow-wrap:anywhere"></p>
  </div>
  <div class="card" id="copia" style="margin-top:16px">
-  <h2 style="font-size:26px">Guarde seus dados</h2>
-  <p class="small" style="margin:6px 0 10px"><span id="cop-txt">Tudo o que você anota fica só neste aparelho.</span> Para levar a outro celular ou tablet, ou ter uma cópia, toque em Copiar código e guarde numa mensagem para você mesma. No outro aparelho, cole o código aqui e toque em Restaurar.</p>
-  <label for="cod" class="small">Código dos seus dados</label>
-  <textarea id="cod" autocomplete="off" spellcheck="false" style="height:90px;font:14px/1.4 monospace"></textarea>
-  <div class="row" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="copiar">Copiar código</button><button class="ghost" id="rest">Restaurar</button></div>
+  <h2 style="font-size:26px" id="cop-t">Trocar de aparelho sem conta</h2>
+  <p class="small" id="cop-txt" style="margin:6px 0 0"></p>
+  <div class="row" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="primary" id="copiar">Copiar meus dados</button><button class="ghost" id="trazer" aria-expanded="false" aria-controls="colar">Já copiei, quero colar aqui</button></div>
+  <div id="colar" hidden style="margin-top:14px">
+   <label for="cod" class="small" id="cod-l"></label>
+   <textarea id="cod" autocomplete="off" spellcheck="false" placeholder="Toque aqui e cole" style="height:90px;font:14px/1.4 monospace"></textarea>
+   <button class="primary" id="rest" style="margin-top:10px">Trazer meus dados</button>
+  </div>
   <p class="small" id="cmsg" role="status" style="margin-top:8px"></p>
  </div>
 </section>
@@ -663,12 +666,14 @@ function put(o){items.set(o.id,o);saveLocal();render();if(mode==='conta'){levar.
 function del(id){items.delete(id);saveLocal();render();if(mode==='conta'){levar.delete(id);nuvem.apagar(id).catch(falhou)}}
 const all=k=>[...items.values()].filter(o=>o.k===k);
 let nuvem=null,parar=null,levar=new Map();// levar: o que estava no aparelho e ainda precisa subir para a conta
-function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar na sua conta. Copie o código dos seus dados em Mais e abra o Ritmo de novo.';$('store').textContent=estado}
+function falhou(e){estado=e&&e.code==='resource-exhausted'?'O limite de hoje acabou. O que você anotar sobe sozinho depois.':'Não consegui salvar na sua conta. Em Mais, toque em Copiar meus dados, guarde e abra o Ritmo de novo.';$('store').textContent=estado}
 const ERRO={'auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'O navegador bloqueou a janela do Google. Libere as janelas para este site e toque de novo.','auth/network-request-failed':'Sem internet agora. Tente de novo quando voltar.'};
 function telaConta(p){
  $('conta').hidden=false;$('ct-entrar').hidden=!!p;$('ct-sair').hidden=!p;
  $('ct-txt').textContent=p?'Você entrou como '+(p.email||p.nome)+'. O que você anota aparece em qualquer aparelho em que você entrar com essa conta.':'Entre com sua conta Google para ver as mesmas anotações no celular, no tablet e no computador. O que já está neste aparelho vai junto. Sem entrar, tudo continua só aqui.';
- $('cop-txt').textContent=p?'Suas anotações estão na sua conta.':'Tudo o que você anota fica só neste aparelho.'}
+ $('cop-t').textContent=p?'Cópia de segurança (opcional)':'Trocar de aparelho sem conta';
+ textoCopia(p)}
+function textoCopia(p){$('cop-txt').textContent=p?'Suas anotações já estão na sua conta e aparecem em todos os seus aparelhos. Você não precisa fazer nada. Se quiser uma cópia extra, toque em Copiar meus dados e cole numa mensagem para você.':'O jeito mais fácil é entrar com o Google, no cartão acima: tudo aparece sozinho no outro aparelho. Se preferir sem conta, copie seus dados neste aparelho e cole no outro.'}
 function ligarConta(){
  $('en-sem').onclick=()=>{escolha('sem');entrada(false)};
  $('en-google').onclick=async()=>{if(!nuvem){$('en-msg').textContent=ERRO['auth/network-request-failed'];return}$('en-msg').textContent='';try{await nuvem.entrar()}catch(e){$('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
@@ -1117,7 +1122,7 @@ function render(){
  $('min').innerHTML=MIN.map((t,i)=>`<li class="task${m[i]?' done':''}" style="grid-template-columns:auto minmax(0,1fr)"><button class="chk" data-min="${i}" aria-label="Marcar"></button><div class="t">${t}</div></li>`).join('');
  renderCal();
  renderFin();renderVerse();renderStudy();renderShop();renderCharts();
- $('store').textContent=mode==='conta'?estado:'Salvo neste aparelho. Guarde uma cópia em Mais.';
+ $('store').textContent=mode==='conta'?estado:'Salvo só neste aparelho. Para ver em outros, entre com Google em Mais.';
 }
 render();
 setInterval(()=>{if(!tick)render()},60000);
@@ -1155,17 +1160,21 @@ setInterval(()=>{if(!tick)render()},60000);
 {
  const enc=()=>btoa(unescape(encodeURIComponent(JSON.stringify([...items.values()]))));
  const cm=t=>$('cmsg').textContent=t;
+ const abrir=v=>{$('colar').hidden=!v;$('trazer').setAttribute('aria-expanded',v)};
+ textoCopia(false);
  $('copiar').onclick=async()=>{
-  const c=enc();$('cod').value=c;
-  try{await navigator.clipboard.writeText(c);cm('Código copiado. Cole numa mensagem para você mesma.')}
-  catch(e){$('cod').select();cm('Selecionei o código. Toque e segure para copiar.')}
+  if(!items.size){cm('Você ainda não anotou nada neste aparelho.');return}
+  const c=enc();
+  try{await navigator.clipboard.writeText(c);abrir(false);cm('Pronto, seus dados foram copiados. Agora abra o WhatsApp ou o e-mail, cole numa mensagem para você e envie.')}
+  catch(e){$('cod-l').textContent='Seus dados';$('cod').value=c;abrir(true);$('rest').hidden=true;$('cod').select();cm('Copie todo o texto da caixa acima e cole numa mensagem para você.')}
  };
+ $('trazer').onclick=()=>{const v=$('colar').hidden||$('rest').hidden;$('rest').hidden=false;$('cod').value='';$('cod-l').textContent='Cole aqui a mensagem que você copiou do outro aparelho';cm('');abrir(v);if(v)$('cod').focus()};
  $('rest').onclick=()=>{
-  const t=$('cod').value.trim();if(!t){cm('Cole o código no campo acima primeiro.');return}
-  let a;try{a=JSON.parse(decodeURIComponent(escape(atob(t))));if(!Array.isArray(a))throw 0}catch(e){cm('Esse código não está completo. Copie de novo, inteiro.');return}
+  const t=$('cod').value.trim();if(!t){cm('A caixa está vazia. Primeiro copie os dados no outro aparelho e cole aqui.');return}
+  let a;try{a=JSON.parse(decodeURIComponent(escape(atob(t))));if(!Array.isArray(a))throw 0}catch(e){cm('Faltou um pedaço dos seus dados. Copie a mensagem inteira e cole de novo.');return}
   if(mode==='conta'){const n=a.filter(o=>o&&typeof o.id==='string'&&o.id&&!o.id.includes('/')&&typeof o.k==='string'&&!items.has(o.id));cm('Juntando à sua conta...');nuvem.gravarVarios(n).then(()=>cm('Pronto. Juntei à sua conta o que faltava ('+n.length+').'),()=>cm('Não consegui agora. Confira a internet e tente de novo.'));return}
-  if(items.size&&!confirm('Trocar o que está neste aparelho pelos dados do código?'))return;
-  items.clear();a.forEach(o=>{if(o&&o.id)items.set(o.id,o)});saveLocal();render();cm('Pronto. Seus dados foram restaurados.');
+  if(items.size&&!confirm('Trocar o que está neste aparelho pelos dados que você colou?'))return;
+  items.clear();a.forEach(o=>{if(o&&o.id)items.set(o.id,o)});saveLocal();render();$('cod').value='';abrir(false);cm('Pronto. Seus dados estão neste aparelho.');
  };
 }
 
