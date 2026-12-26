@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F3F1EC"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Ritmo">
 <style>
 @font-face{font-family:'Mulish';src:url(mulish.woff2) format('woff2');font-weight:200 1000;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#F3F1EC,#191B1A);--card:light-dark(#FFFFFF,#232624);--card2:light-dark(#F1EEE8,#2B2E2C);--ink:light-dark(#25282A,#ECEAE5);--mute:light-dark(#5C625F,#A9AFAB);--olive:light-dark(#3D4A44,#C7D2CA);--olived:light-dark(#2E3733,#2F3532);--terra:light-dark(#A0552C,#E79C70);--car:light-dark(#A8742A,#DDB063);--gold:light-dark(#8D744E,#CDB389);--sage:light-dark(#6B7D70,#9FB0A3);--line:light-dark(#E2DED6,#393D3A);--sh:light-dark(rgba(30,34,32,.10),rgba(0,0,0,.45));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.04));--on:light-dark(#FFFFFF,#191B1A)}
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#161817);--card:light-dark(#FFFFFF,#232624);--card2:light-dark(#F0F0ED,#2A2D2B);--ink:light-dark(#25282A,#ECEAE5);--mute:light-dark(#5C625F,#A9AFAB);--olive:light-dark(#2A2E2D,#E8E6E1);--olived:light-dark(#2A2E2D,#2C302E);--terra:light-dark(#A0552C,#E79C70);--car:light-dark(#A8742A,#DDB063);--gold:light-dark(#8D744E,#CDB389);--sage:light-dark(#6B7D70,#9FB0A3);--line:light-dark(#E2DED6,#393D3A);--sh:light-dark(rgba(30,34,32,.10),rgba(0,0,0,.45));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.04));--on:light-dark(#FFFFFF,#191B1A)}
 
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -80,7 +80,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
  <span class="lbl">Versículo do dia</span>
  <blockquote id="v-text"></blockquote>
  <cite id="v-ref"></cite>
- <details class="later" style="margin-top:4px"><summary>Minha meditação</summary><textarea id="v-med" placeholder="O que esse versículo diz para mim hoje?" aria-label="Minha meditação de hoje"></textarea></details>
+ <details class="later" style="margin-top:4px"><summary>Minha anotação</summary><textarea id="v-med" placeholder="O que esse versículo diz para mim hoje?" aria-label="Minha anotação de hoje"></textarea></details>
  <p class="small" style="margin:6px 0 0">Tradução Brasileira (1917), domínio público. Onde o texto original diz "Jeová", aqui aparece "Senhor".</p>
 </div>
 
@@ -88,9 +88,9 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
  <h1 id="hello">Como está sua energia hoje?</h1>
  <p id="hint">Escolha uma. O app mostra só o que cabe nela.</p>
  <div class="bat" role="group" aria-label="Energia do dia">
-  <button data-e="1" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M8 32h24"/><path d="M20 32v-6"/><ellipse cx="20" cy="24" rx="4" ry="2.5"/></svg>Semente</button>
-  <button data-e="2" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M8 32h24M20 32V16"/><path d="M20 22q-8 0-9-8 8 0 9 8zM20 18q7-1 9-8-8 0-9 8z"/></svg>Broto</button>
-  <button data-e="3" aria-pressed="false"><svg viewBox="0 0 40 40"><path d="M8 34h24M20 34V12"/><path d="M20 26q-9 0-10-8 9 0 10 8zM20 21q8-1 10-8-9 0-10 8z"/><circle cx="20" cy="9" r="4"/></svg>Florescendo</button>
+  <button data-e="1" aria-pressed="false"><svg viewBox="0 0 40 40"><rect x="7" y="13" width="24" height="14" rx="3"/><path d="M33 18v4"/><path d="M11 17v6"/></svg>Baixa</button>
+  <button data-e="2" aria-pressed="false"><svg viewBox="0 0 40 40"><rect x="7" y="13" width="24" height="14" rx="3"/><path d="M33 18v4"/><path d="M11 17v6"/><path d="M17 17v6"/></svg>Média</button>
+  <button data-e="3" aria-pressed="false"><svg viewBox="0 0 40 40"><rect x="7" y="13" width="24" height="14" rx="3"/><path d="M33 18v4"/><path d="M11 17v6"/><path d="M17 17v6"/><path d="M23 17v6"/></svg>Alta</button>
  </div>
  <label class="sens" for="sens">Estou com sobrecarga (barulho, calor, cansaço) <input type="checkbox" class="sw" id="sens"></label>
 </div>
@@ -537,6 +537,27 @@ nav button[aria-current=page]{color:var(--ink)}
 nav button[aria-current=page] i{background:var(--olive);color:var(--on)}
 nav button[data-v=agenda][aria-current=page] i,nav button[data-v=dinheiro][aria-current=page] i{background:var(--car);color:var(--on)}
 </style>
+<style id="minimal">
+body::before{display:none}
+.card{border-radius:12px;box-shadow:none;padding:18px}
+button{border-radius:10px}
+input,select,textarea{border-radius:10px;box-shadow:none;border-width:1px;background:var(--card)}
+.primary,.ghost,.seg,.seg button[aria-pressed=true],.chips button,.tiles button,.bat button,nav .in,nav button i,.sw::after,.breath,#ball{box-shadow:none}
+.ghost{border:1px solid var(--line)}
+.chips button,.lists button,.subnav button,.task .go,.pay,.seg{border-radius:8px}
+.seg button{border-radius:6px}
+.bat button{border-radius:10px;min-height:80px;border:1px solid var(--line);background:var(--card)}
+.bat button[aria-pressed=true]{background:var(--olive);color:var(--on);border-color:var(--olive)}
+.tiles button{border-radius:12px;border:1px solid var(--line);min-height:104px}
+.tiles i,.stat div{border-radius:8px}
+.alert,.warn{border-radius:10px}
+nav .in{border-radius:14px;padding:4px}
+nav button i{background:none;border-radius:8px}
+.hero{text-align:left;padding:14px 2px 18px}
+.hero .time{font-size:clamp(40px,11vw,52px);margin-top:16px}
+.verse{border-left-width:3px}
+.empty{font-style:normal}
+</style>
 <nav aria-label="Telas"><div class="in">
  <button data-v="hoje" aria-current="page"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i>Hoje</button>
  <button data-v="agenda"><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>Agenda</button>
@@ -947,7 +968,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-done],[dat
 });
 
 /* ---------- desenho ---------- */
-const MSG={0:['Como está sua energia hoje?','Escolha uma. O app mostra só o que cabe nela.'],1:['Dia de semente','Só uma tarefa importa hoje. O resto espera, sem culpa.'],2:['Dia de broto','Até três tarefas. Comece pela menor.'],3:['Dia florescendo','Até cinco tarefas. Lembre de parar para comer.']};
+const MSG={0:['Como está sua energia hoje?','Escolha uma. O app mostra só o que cabe nela.'],1:['Energia baixa','Só uma tarefa importa hoje. O resto espera, sem culpa.'],2:['Energia média','Até três tarefas. Comece pela menor.'],3:['Energia alta','Até cinco tarefas. Lembre de parar para comer.']};
 function render(){
  const d=today(),cap=capacity();
  document.querySelectorAll('.bat button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===d.e));
@@ -1054,7 +1075,7 @@ setInterval(()=>{if(!tick)render()},60000);
 </script>
 <script>
 {
-const Q=['Um passo de cada vez.','Devagar também é caminho.','Feito é melhor que perfeito.','Você não precisa dar conta de tudo hoje.','Pausa também é parte do plano.'];
+const Q=['Um passo de cada vez.','Comece pelo menor passo.','Feito é melhor que perfeito.','Hoje, só o essencial.','Pausa também faz parte.'];
 const now=document.getElementById('now'),q=document.getElementById('quote');
 const tickNow=()=>{const d=new Date();now.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 tickNow();setInterval(tickNow,15000);
