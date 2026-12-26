@@ -31,6 +31,35 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 <script defer src="nuvem.js"></script>
 </head>
 <body>
+<style>
+#entrada{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg);color:var(--ink);display:flex}
+#entrada[hidden]{display:none}
+#entrada>div{margin:auto;width:min(420px,100%);box-sizing:border-box;padding:32px 24px;text-align:center}
+#entrada .selo{width:88px;height:88px;border-radius:20px}
+#entrada h1{font:500 40px/1.1 'Cormorant Garamond',Georgia,serif;margin:22px 0 10px}
+#entrada p{color:var(--mute);line-height:1.5;margin:0 0 14px}
+#entrada button{display:block;width:100%;min-height:52px;margin-top:12px}
+#entrada #en-msg{min-height:1.5em;margin:14px 0 0}
+</style>
+<div id="entrada" role="dialog" aria-modal="true" aria-labelledby="en-t" hidden><div>
+ <img class="selo" src="icone-192.png" alt="">
+ <h1 id="en-t">RITMO</h1>
+ <p>Seu dia, no seu passo.</p>
+ <button class="primary" id="en-google">Entrar com Google</button>
+ <button class="ghost" id="en-sem">Continuar sem conta</button>
+ <p class="small" style="margin:18px 0 0">Com a conta, suas anotações aparecem no celular, no tablet e no computador. Sem conta, ficam só neste aparelho, e você pode entrar depois em Mais.</p>
+ <p class="small" id="en-msg" role="status"></p>
+</div></div>
+<script>
+// tela de entrada: aparece até a pessoa entrar ou escolher continuar sem conta
+const LE='ritmo-entrada';
+function entrada(v){const e=document.getElementById('entrada');e.hidden=!v;document.documentElement.style.overflow=v?'hidden':'';
+ document.querySelectorAll('main,nav').forEach(x=>x.inert=v);if(v)document.getElementById('en-msg').textContent=''}
+function escolha(v){try{v?localStorage.setItem(LE,v):localStorage.removeItem(LE)}catch(e){}}
+function escolhida(){try{return localStorage.getItem(LE)}catch(e){return null}}
+if(!escolhida())entrada(true);
+document.addEventListener('DOMContentLoaded',()=>{if(!escolhida())entrada(true)});
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DAD4"/><stop offset=".7" stop-color="#E4AFA9"/><stop offset="1" stop-color="#C98F8A"/></linearGradient>
@@ -424,7 +453,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
    <input id="b-v" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor da conta">
    <input id="b-d" type="date" aria-label="Vencimento">
    <select id="b-r" aria-label="Repetir"><option value="m">Todo mês</option><option value="">Só uma vez</option></select>
-   <input id="b-acc" list="l-acc" placeholder="Pagar com qual conta?" autocomplete="off" aria-label="Conta para pagar">
+   <input id="b-acc" list="l-acc" placeholder="Pagar com" autocomplete="off" aria-label="Conta para pagar">
    <label class="sens full hide" for="b-g" style="margin-top:4px">Lembrar no Google Agenda <input type="checkbox" class="sw" id="b-g"></label>
    <button class="primary full">Salvar conta</button>
   </form></details>
@@ -641,11 +670,14 @@ function telaConta(p){
  $('ct-txt').textContent=p?'Você entrou como '+(p.email||p.nome)+'. O que você anota aparece em qualquer aparelho em que você entrar com essa conta.':'Entre com sua conta Google para ver as mesmas anotações no celular, no tablet e no computador. O que já está neste aparelho vai junto. Sem entrar, tudo continua só aqui.';
  $('cop-txt').textContent=p?'Suas anotações estão na sua conta.':'Tudo o que você anota fica só neste aparelho.'}
 function ligarConta(){
+ $('en-sem').onclick=()=>{escolha('sem');entrada(false)};
+ $('en-google').onclick=async()=>{if(!nuvem){$('en-msg').textContent=ERRO['auth/network-request-failed'];return}$('en-msg').textContent='';try{await nuvem.entrar()}catch(e){$('en-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
  nuvem=window.nuvem;if(!nuvem)return;
  $('ct-entrar').onclick=async()=>{$('ct-msg').textContent='';try{await nuvem.entrar()}catch(e){$('ct-msg').textContent=ERRO[e.code]??'Não consegui entrar agora. Tente de novo.'}};
  $('ct-sair').onclick=async()=>{$('ct-msg').textContent='Saindo...';try{if(levar.size)throw 0;await nuvem.sair();location.reload()}catch(e){$('ct-msg').textContent='Ainda há anotações que não subiram para a sua conta. Conecte à internet e tente sair de novo.'}};
  nuvem.aoMudarPessoa(p=>{
   telaConta(p);if(parar){parar();parar=null}
+  if(p){escolha('conta');entrada(false)}else if(escolhida()!=='sem'){escolha('');entrada(true)}
   if(!p){if(mode==='conta'){mode='local';items.clear();loadLocal();render()}return}
   mode='conta';levar=new Map(items);estado='Carregando sua conta...';render();
   const daConta=new Map();let subindo=false;
