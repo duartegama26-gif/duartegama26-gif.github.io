@@ -6,20 +6,17 @@
 <title>Ritmo</title>
 <meta name="description" content="Organizador do dia para mentes agitadas: tarefas por energia, agenda, foco com timer, dinheiro, estudos, compras e um versículo por dia.">
 <meta property="og:title" content="Ritmo"><meta property="og:description" content="Organizador do dia para mentes agitadas: tarefas por energia, agenda, foco com timer, dinheiro, estudos, compras e um versículo por dia."><meta property="og:type" content="website"><meta property="og:url" content="https://duartegama26-gif.github.io/ritmo/"><meta property="og:image" content="https://duartegama26-gif.github.io/ritmo/icone-512.png">
-<meta name="theme-color" content="#F2E6D9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Ritmo">
+<meta name="theme-color" content="#F3F1EC"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><meta name="apple-mobile-web-app-title" content="Ritmo">
 <style>
-@font-face{font-family:'Cormorant Infant';src:url(cormorant.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Great Vibes';src:url(vibes.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Mulish';src:url(mulish.woff2) format('woff2');font-weight:200 1000;font-display:swap}
-:root{color-scheme:light;--bg:#F6EADD;--card:rgba(255,251,244,.92);--card2:#FBF1E8;--ink:#54362F;--mute:#80594F;--olive:#A55659;--olived:#8A4E4F;--terra:#8E5B66;--car:#C27673;--gold:#A07F62;--sage:#8F9479;--line:#E6CDBF;--sh:rgba(122,74,58,.16);--hi:rgba(255,255,255,.85);--on:#FFFBF4}
+:root{color-scheme:light dark;--bg:light-dark(#F3F1EC,#191B1A);--card:light-dark(#FFFFFF,#232624);--card2:light-dark(#F1EEE8,#2B2E2C);--ink:light-dark(#25282A,#ECEAE5);--mute:light-dark(#5C625F,#A9AFAB);--olive:light-dark(#3D4A44,#C7D2CA);--olived:light-dark(#2E3733,#2F3532);--terra:light-dark(#A0552C,#E79C70);--car:light-dark(#A8742A,#DDB063);--gold:light-dark(#8D744E,#CDB389);--sage:light-dark(#6B7D70,#9FB0A3);--line:light-dark(#E2DED6,#393D3A);--sh:light-dark(rgba(30,34,32,.10),rgba(0,0,0,.45));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.04));--on:light-dark(#FFFFFF,#191B1A)}
 
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:17px/1.55 Mulish,Arial,sans-serif;overflow-x:clip;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(fundo.jpg) center/cover no-repeat}
-@media(min-width:700px){body::before{background:url(fundo.jpg) left center/auto 100% no-repeat,url(fundo.jpg) right center/auto 100% no-repeat;-webkit-mask:linear-gradient(90deg,#000 22%,#0000 38%,#0000 62%,#000 78%);mask:linear-gradient(90deg,#000 22%,#0000 38%,#0000 62%,#000 78%)}}
-h1,h2,h3{font-family:"Cormorant Infant",Georgia,serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
-.cap h2{font-size:31px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(light-dark(rgba(37,40,42,.08),rgba(236,234,229,.05)) 1px,transparent 1.4px) 0 0/22px 22px}
+h1,h2,h3{font-family:Mulish,Arial,sans-serif;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
+.cap h2{font-size:25px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:0 16px;font-weight:700}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
@@ -50,9 +47,10 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 
 <style>
 .hero{text-align:center;padding:22px 8px 26px}
-.hero .logo{font:400 clamp(64px,19vw,104px)/1.05 "Great Vibes","Snell Roundhand",cursive;color:var(--ink);position:relative;left:-8px}
-.hero .time{font:700 clamp(40px,11vw,60px)/1 "Cormorant Infant",Georgia,serif;color:var(--olive);margin-top:2px}
-.hero .sub{font:italic 600 clamp(17px,4.4vw,21px)/1.3 "Cormorant Infant",Georgia,serif;margin-top:6px;display:inline-block;background:rgba(255,251,244,.75);border-radius:18px;padding:2px 14px}
+.hero .logo{display:inline-flex;align-items:center;gap:10px;font:800 clamp(34px,9vw,44px)/1 Mulish,Arial,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.hero .logo svg{width:1em;height:1em;flex:none}
+.hero .time{font:800 clamp(46px,13vw,64px)/1 Mulish,Arial,sans-serif;letter-spacing:-.03em;color:var(--olive);margin-top:14px;font-variant-numeric:tabular-nums}
+.hero .sub{font:600 clamp(15px,4vw,17px)/1.35 Mulish,Arial,sans-serif;color:var(--mute);margin-top:6px}
 .energy{padding:18px 18px 16px}
 .energy h1{font-size:clamp(26px,6vw,32px)}
 .energy p{margin:6px 0 0;color:var(--mute)}
@@ -66,20 +64,19 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 .sw:checked{background:var(--olive)}.sw:checked::after{left:27px}
 </style>
 <div class="hero" id="hero">
- <h1 class="logo">Ritmo</h1>
+ <h1 class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--olive)"/><g stroke="var(--car)" stroke-width="3" stroke-linecap="round"><path d="M9 13v6M14 9v14M19 12v8M24 15v2"/></g></svg>ritmo</h1>
  <div class="time" id="now">--:--</div><div class="sub" id="quote">Um passo de cada vez.</div>
 </div>
 
 <style>
-.verse{position:relative;overflow:hidden;background:#FFFBF4;outline:1px solid var(--line);outline-offset:-8px;box-shadow:0 8px 26px #7A4A3A2B}
+.verse{position:relative;overflow:hidden;border-left:4px solid var(--car)}
 .verse .lbl{font-size:13px;color:var(--gold);letter-spacing:.02em}
-.verse blockquote{margin:8px 0 6px;font:italic 500 clamp(22px,5.6vw,27px)/1.25 "Cormorant Infant",Georgia,serif;color:var(--ink)}
+.verse blockquote{margin:8px 0 6px;font:600 clamp(19px,5vw,22px)/1.4 Mulish,Arial,sans-serif;color:var(--ink)}
 .verse cite{font-style:normal;font-size:15px;color:var(--mute)}
 .verse img.fly{position:absolute;right:14px;top:12px;width:58px;height:auto;transform:rotate(12deg)}
 .verse textarea{margin-top:12px;min-height:64px;font-size:16px;resize:vertical}
 </style>
 <div class="card verse" id="verse">
- <img class="fly" src="borboleta.png" alt="">
  <span class="lbl">Versículo do dia</span>
  <blockquote id="v-text"></blockquote>
  <cite id="v-ref"></cite>
@@ -118,13 +115,13 @@ ul.list{list-style:none;margin:0;padding:0;display:grid}
 .task .m{font-size:14px;color:var(--mute)}
 .task .go{background:var(--card2);color:var(--olive);border:1.5px solid var(--olive);min-height:40px;border-radius:20px;padding:0 14px}
 .x{background:transparent;color:var(--mute);padding:0 10px}
-.empty{border:0;padding:18px 6px;color:var(--mute);text-align:center;font-family:"Cormorant Infant",Georgia,serif;font-style:italic}
+.empty{border:0;padding:18px 6px;color:var(--mute);text-align:center;font-family:Mulish,Arial,sans-serif}
 details.later{margin-top:6px}
-details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-style:italic;font-family:"Cormorant Infant",Georgia,serif}
+details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-family:Mulish,Arial,sans-serif}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.wins{background:var(--olived);color:#FBEFEB;margin:0}
-.wins b{display:block;font:600 52px/1 "Cormorant Infant",Georgia,serif}
-.wins span{font-family:"Cormorant Infant",Georgia,serif;font-size:17px;line-height:1.3;display:block;margin-top:8px}
+.wins{background:var(--olived);color:#F1EFEA;margin:0}
+.wins b{display:block;font:600 52px/1 Mulish,Arial,sans-serif}
+.wins span{font-family:Mulish,Arial,sans-serif;font-size:17px;line-height:1.3;display:block;margin-top:8px}
 .tile{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .tile h3{font-size:20px}
 </style>
@@ -155,8 +152,8 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .ring{position:relative;width:min(270px,68vw);aspect-ratio:1;margin:6px auto 16px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.ring .num b{font:600 clamp(44px,12vw,60px)/1 "Cormorant Infant",Georgia,serif}
-.focus-t{font:600 24px/1.25 "Cormorant Infant",Georgia,serif;font-style:italic;text-align:center;margin:0 0 6px;overflow-wrap:anywhere}
+.ring .num b{font:600 clamp(44px,12vw,60px)/1 Mulish,Arial,sans-serif}
+.focus-t{font:700 22px/1.3 Mulish,Arial,sans-serif;text-align:center;margin:0 0 6px;overflow-wrap:anywhere}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .warn{background:var(--terra);color:var(--on);border-radius:16px;padding:12px 14px;margin:14px 0 0;text-align:center}
 </style>
@@ -167,7 +164,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .week i.on{background:var(--car)}.week .td i{background:var(--olive)}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .stat div{background:var(--card2);border-radius:18px;padding:12px;text-align:center}
-.stat b{display:block;font:600 28px/1 "Cormorant Infant",Georgia,serif}
+.stat b{display:block;font:600 28px/1 Mulish,Arial,sans-serif}
 .stat span{font-size:13px;color:var(--mute)}
 .mat{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}.mat:last-child{border-bottom:0}
 .mat h3{font-size:23px}
@@ -228,7 +225,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .tiles button{background:var(--card);border-radius:24px;min-height:120px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px;text-align:left;box-shadow:0 10px 24px -12px var(--sh),inset 0 1px 0 var(--hi);color:var(--ink)}
 .tiles i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card2);color:var(--olive)}
 .tiles svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tiles b{font:600 24px/1 "Cormorant Infant",Georgia,serif}
+.tiles b{font:600 24px/1 Mulish,Arial,sans-serif}
 .tiles span{font-size:14px;color:var(--mute);font-weight:400}
 </style>
 <section class="view hide" id="v-mais">
@@ -304,7 +301,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .evf .full{grid-column:1/-1}
 .evf input[type=time]{width:auto}
 .gst{margin:12px 0 0;text-align:center}.gtag{font-size:12px;color:var(--olive);border:1px solid var(--olive);border-radius:8px;padding:0 6px;margin-left:6px;white-space:nowrap}.ga{color:var(--mute);font-size:14px;padding:0 6px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.hr{font:600 18px "Cormorant Infant",Georgia,serif;color:var(--olive);min-width:3.2em}
+.hr{font:600 18px Mulish,Arial,sans-serif;color:var(--olive);min-width:3.2em}
 </style>
 <section class="view hide" id="v-agenda">
  <div class="card">
@@ -349,10 +346,10 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 .tot{display:grid;gap:16px}
 .tot .bar{height:12px;border-radius:6px;background:var(--card2);overflow:hidden;display:flex;margin:8px 0 6px}
 .tot .in{background:var(--car)}.tot .out{background:var(--terra)}
-.brk{display:grid;gap:8px}.brk h4{margin:4px 0 0;font:600 17px "Cormorant Infant",Georgia,serif}.brk div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}.brk i{grid-column:1/-1;height:6px;border-radius:3px;display:block}.brk .task div{display:block}
+.brk{display:grid;gap:8px}.brk h4{margin:4px 0 0;font:600 17px Mulish,Arial,sans-serif}.brk div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}.brk i{grid-column:1/-1;height:6px;border-radius:3px;display:block}.brk .task div{display:block}
 .bill .t{overflow-wrap:anywhere}.pay{background:var(--card2);color:var(--ink);border:1.5px solid var(--terra);border-radius:20px;min-height:40px;padding:0 14px}.bill.done .pay{border-color:var(--olive);color:var(--olive)}.late{color:var(--terra);font-weight:700}.ctag{font-size:12px;color:var(--terra);border:1px solid var(--terra);border-radius:8px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .tot h3{font-size:20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.pos{color:#6F7458}.neg{color:var(--terra)}
+.pos{color:var(--sage)}.neg{color:var(--terra)}
 </style>
 <section class="view hide" id="v-dinheiro">
  <style>
@@ -363,14 +360,14 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
  .chip svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .meter{height:10px;border-radius:5px;background:var(--card2);overflow:hidden;margin:6px 0 2px}.meter i{display:block;height:100%;border-radius:5px}
  .alert{background:var(--terra);color:var(--on);border-radius:22px;padding:14px 18px;margin-bottom:16px}
- .alert b{font-family:"Cormorant Infant",Georgia,serif;font-weight:400;font-size:19px;display:block;margin-bottom:4px}
+ .alert b{font-family:Mulish,Arial,sans-serif;font-weight:400;font-size:19px;display:block;margin-bottom:4px}
  .alert p{margin:2px 0;font-size:15px}
  .pick{display:flex;gap:8px;flex-wrap:wrap}
  .pick button{width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;border:3px solid transparent;display:grid;place-items:center}
  .pick button[aria-pressed=true]{border-color:var(--ink)}
  .crow{grid-template-columns:auto minmax(0,1fr) auto!important}
  .lim{width:104px!important;min-height:40px;padding:6px 10px}
- .acct{display:grid;gap:4px}.acct .big{font:600 26px/1.1 "Cormorant Infant",Georgia,serif}
+ .acct{display:grid;gap:4px}.acct .big{font:600 26px/1.1 Mulish,Arial,sans-serif}
  .kv{display:flex;justify-content:space-between;gap:10px;font-size:15px;flex-wrap:wrap}
  .twin{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
  </style>
@@ -398,7 +395,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
   <form class="money" id="f-money">
    <div class="seg full" role="group" aria-label="Tipo"><button type="button" data-k="in" aria-pressed="false">Entrou</button><button type="button" data-k="out" aria-pressed="true">Saiu</button></div>
    <input id="m-val" inputmode="decimal" placeholder="Valor (R$)" aria-label="Valor">
-   <select id="m-area" aria-label="Categoria"><option>Casa</option><option>Papelaria</option><option>Serviços</option></select>
+   <select id="m-area" aria-label="Categoria"><option>Casa</option><option>Trabalho</option><option>Serviços</option></select>
    <input class="full" id="m-desc" placeholder="Com o quê? (opcional)" autocomplete="off" aria-label="Descrição">
    <select id="m-pay" aria-label="Forma de pagamento"></select>
    <select id="m-parc" class="hide" aria-label="Parcelas"><option value="1">À vista (1x)</option></select>
@@ -512,7 +509,7 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 <style>
 .breath{width:min(250px,64vw);aspect-ratio:1;margin:6px auto 14px;border-radius:50%;background:var(--card2);display:grid;place-items:center;position:relative;box-shadow:inset 0 3px 8px var(--sh)}
 #ball{position:absolute;inset:16%;border-radius:50%;background:var(--olive);transition:transform 4s ease-in-out;transform:scale(.55);box-shadow:0 8px 20px -6px var(--sh)}
-#breath-t{position:relative;font:italic 600 22px "Cormorant Infant",Georgia,serif;color:var(--on)}
+#breath-t{position:relative;font:700 20px Mulish,Arial,sans-serif;color:var(--on)}
 </style>
 <section class="view hide" id="v-calma">
  <div class="card">
@@ -531,9 +528,9 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;padding:18px 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none;background:linear-gradient(rgba(246,234,221,0),#F6EADD 45%)}
-nav .in{pointer-events:auto;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#FFFBF4;border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 10px 24px -8px var(--sh)}
-nav button{background:transparent;color:#6E4A42;min-height:60px;padding:4px 0;font-size:clamp(12px,3.4vw,14px);font-weight:700;line-height:1.15;white-space:nowrap;letter-spacing:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px}
+nav{position:fixed;left:0;right:0;bottom:0;padding:18px 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:5;pointer-events:none;background:linear-gradient(transparent,var(--bg) 45%)}
+nav .in{pointer-events:auto;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 24px -8px var(--sh)}
+nav button{background:transparent;color:var(--mute);min-height:60px;padding:4px 0;font-size:clamp(12px,3.4vw,14px);font-weight:700;line-height:1.15;white-space:nowrap;letter-spacing:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px}
 nav button i{width:34px;height:32px;border-radius:12px;display:grid;place-items:center;background:var(--card2);box-shadow:0 3px 6px -3px var(--sh),inset 0 1px 0 var(--hi)}
 nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{color:var(--ink)}
@@ -682,11 +679,11 @@ $('breathe').onclick=()=>{
 
 /* ---------- categorias, orçamento, contas, dívidas ---------- */
 const ICONS={casa:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',caneta:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',livro:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',carrinho:'M3 4h2l2 11h11l2-7H6M9 20h.01M17 20h.01',coracao:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z',carro:'M3 16v-4l2-5h14l2 5v4zM6 16v2M18 16v2M3 12h18',presente:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',sacola:'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',xicara:'M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 4h-2',raio:'M13 3L5 14h6l-1 7 8-11h-6z',estrela:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',cartao:'M3 6h18v12H3zM3 10h18M7 15h3'};
-const COLORS=['#A55659','#8A4E4F','#C27673','#D9A39C','#A07F62','#8E5B66','#B98B80','#8F9479'];
+const COLORS=['#3D4A44','#A8742A','#6B7D70','#A0552C','#7A6F63','#8D744E','#5E6B66','#B58B4C'];
 const svgI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]||ICONS.estrela}"/></svg>`;
-const BUILT=[{name:'Casa',color:'#7A5458',icon:'casa'},{name:'Papelaria',color:'#B07E7C',icon:'caneta'},{name:'Serviços',color:'#8E5E62',icon:'livro'},{name:'Dívidas',color:'#9C7D7F',icon:'cartao'}];
+const BUILT=[{name:'Casa',color:'#3D4A44',icon:'casa'},{name:'Trabalho',color:'#A8742A',icon:'caneta'},{name:'Serviços',color:'#6B7D70',icon:'livro'},{name:'Dívidas',color:'#A0552C',icon:'cartao'}];
 const cats=()=>[...BUILT.map(c=>({...c,builtin:1})),...all('cat').sort((a,b)=>a.at-b.at)];
-const catOf=n=>cats().find(c=>c.name===n)||{name:n,color:'#9C7D7F',icon:'estrela'};
+const catOf=n=>cats().find(c=>c.name===n)||{name:n,color:'#7A6F63',icon:'estrela'};
 const orc=()=>items.get('cfg-orc')||{id:'cfg-orc',k:'cfg',limits:{},on:true,pct:80};
 const spentIn=(n,mon)=>all('money').filter(o=>o.dir==='out'&&o.mon===mon&&o.area===n).reduce((t,o)=>t+o.v,0);
 function budgetAlerts(){const c=orc();if(!c.on)return[];const mon=monthKey(),out=[];
@@ -989,7 +986,7 @@ function render(){
  $('tot').classList.toggle('hide',!ms.length&&!fut.length);
  const uniq=k=>[...new Set(all('money').map(o=>o[k]).filter(Boolean))];
  $('l-acc').innerHTML=[...new Set([...all('acct').map(a=>a.name),...uniq('acc')])].map(v=>`<option value="${esc(v)}"></option>`).join('');
- $('l-src').innerHTML=['Salário','Venda da papelaria','Serviço de formatação',...uniq('src')].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<option value="${esc(v)}"></option>`).join('');
+ $('l-src').innerHTML=['Salário','Vendas','Freelance',...uniq('src')].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<option value="${esc(v)}"></option>`).join('');
  const bl=all('bill').map(b=>[b,billState(b)]).sort((a,b)=>(a[1].paid-b[1].paid)||a[1].due.localeCompare(b[1].due));
  $('bills').innerHTML=bl.length?bl.map(([b])=>billRow(b)).join(''):'<li class="empty">Nenhuma conta ainda. Toque em Adicionar conta.</li>';
  const opn=bl.filter(([,s])=>!s.paid);$('bills-sum').textContent=opn.length?brl(opn.reduce((t,[b])=>t+b.v,0))+' em aberto':'';
