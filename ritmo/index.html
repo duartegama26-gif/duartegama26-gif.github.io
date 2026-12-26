@@ -26,7 +26,7 @@ input,select,textarea{min-height:46px;border:1.5px solid var(--line);border-radi
 .hide{display:none!important}
 .small{font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden],#copia [hidden]{display:none!important}
+#convite[hidden],#instalar[hidden],#instalar [hidden],#conta[hidden],#conta [hidden],#copia [hidden]{display:none!important}
 </style>
 <script defer src="nuvem-5ea83149.js"></script>
 </head>
@@ -106,6 +106,11 @@ document.addEventListener('DOMContentLoaded',()=>{if(!escolhida())entrada(true)}
 .verse img.fly{position:absolute;right:14px;top:12px;width:58px;height:auto;transform:rotate(12deg)}
 .verse textarea{margin-top:12px;min-height:64px;font-size:16px;resize:vertical}
 </style>
+<div class="card" id="convite" hidden style="margin-bottom:16px">
+  <h2 style="font-size:24px">Tenha o Ritmo à mão</h2>
+  <p class="small" style="margin:6px 0 0">Coloque o ícone na tela do seu aparelho e abra como um aplicativo.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="primary" id="cv-sim">Adicionar ícone</button><button class="ghost" id="cv-nao">Agora não</button></div>
+ </div>
 <div class="card verse" id="verse">
  <span class="lbl">Versículo do dia</span>
  <blockquote id="v-text"></blockquote>
@@ -267,11 +272,12 @@ details.later summary{cursor:pointer;min-height:44px;display:flex;align-items:ce
   <button data-goto="calma"><i><svg viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 10c3-3 6 3 9 0s6 3 9 0"/></svg></i><b>Calma</b><span>Respirar e o mínimo do dia</span></button>
  </div>
  <div class="card" id="instalar" hidden style="margin-top:16px">
-  <h2 style="font-size:26px">Coloque na tela do celular</h2>
-  <p class="small" style="margin:6px 0 0">Com o ícone, o Ritmo abre direto, como um aplicativo, e funciona sem internet.</p>
-  <p class="small" id="icand" style="margin:8px 0 0">No Android, abra esta página no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial" ou "Instalar aplicativo".</p>
-  <p class="small" id="icios" hidden style="margin:8px 0 0">No iPhone, abra esta página no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Faça isso antes de começar a anotar, porque o ícone não recebe o que foi anotado no Safari. Se você já anotou algo, use o código em "Guarde seus dados".</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="primary" id="icsim" hidden>Adicionar o ícone</button><button class="ghost" id="icnao">Agora não</button></div>
+  <h2 style="font-size:26px">Ícone na tela do aparelho</h2>
+  <p class="small" style="margin:6px 0 0">Com o ícone, o Ritmo abre direto, como um aplicativo, e funciona sem internet. Faça isso uma vez em cada aparelho.</p>
+  <p class="small" id="icand" style="margin:8px 0 0">No celular ou tablet Android, abra esta página no Chrome, toque nos três pontinhos e escolha "Adicionar à tela inicial" ou "Instalar aplicativo".</p>
+  <p class="small" id="icios" hidden style="margin:8px 0 0">No iPhone ou iPad, abra esta página no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Depois, abra pelo ícone e entre com a mesma conta Google para ver suas anotações.</p>
+  <p class="small" id="icpc" hidden style="margin:8px 0 0">No computador, abra esta página no Chrome ou no Edge e clique em "Instalar", no fim da barra de endereço.</p>
+  <button class="primary" id="icsim" hidden style="margin-top:12px">Adicionar ícone</button>
  </div>
  <div class="card" id="conta" hidden style="margin-top:16px">
   <h2 style="font-size:26px">Usar em todos os aparelhos</h2>
@@ -1113,7 +1119,7 @@ function renderCal(){
 /* ---------- telas ---------- */
 function show(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
  const nv=['foco','despejo','calma','compras'].includes(v)?'mais':v;document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- document.getElementById('hero').classList.toggle('hide',v!=='hoje');document.querySelector('.energy').classList.toggle('hide',v!=='hoje');$('verse').classList.toggle('hide',v!=='hoje');window.scrollTo(0,0)}
+ document.getElementById('hero').classList.toggle('hide',v!=='hoje');document.querySelector('.energy').classList.toggle('hide',v!=='hoje');$('verse').classList.toggle('hide',v!=='hoje');$('convite').classList.toggle('hide',v!=='hoje');window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
 
@@ -1222,12 +1228,19 @@ setInterval(()=>{if(!tick)render()},60000);
 {
  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,s=$('instalar'),K='ritmo-icone';
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
- let dispensou=false,pedido=null;try{dispensou=localStorage.getItem(K)=='nao'}catch(e){}
- s.hidden=app||dispensou;$('icios').hidden=!ios;$('icand').hidden=ios;
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;$('icsim').hidden=false;$('icand').hidden=true});
- $('icsim').onclick=async()=>{if(!pedido)return;const p=pedido;pedido=null;p.prompt();await p.userChoice;$('icsim').hidden=true;$('icand').hidden=false};
- addEventListener('appinstalled',()=>{s.hidden=true});
- $('icnao').onclick=()=>{s.hidden=true;try{localStorage.setItem(K,'nao')}catch(e){}};
+  const pc=!ios&&!/Android/.test(navigator.userAgent);
+  let dispensou=false,pedido=null;try{dispensou=localStorage.getItem(K)=='nao'}catch(e){}
+  s.hidden=app;$('convite').hidden=app||dispensou;
+  const texto=()=>{$('icsim').hidden=!pedido;$('icios').hidden=!ios;$('icpc').hidden=!pc||!!pedido;$('icand').hidden=ios||pc||!!pedido};
+  texto();
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;texto()});
+  const guarda=()=>{$('convite').hidden=true;try{localStorage.setItem(K,'nao')}catch(e){}};
+  const instalar=async()=>{const p=pedido;pedido=null;p.prompt();const r=await p.userChoice;texto();if(r&&r.outcome==='accepted')guarda()};
+  $('icsim').onclick=()=>{if(pedido)instalar()};
+  // sem o botão do navegador (iPhone, por exemplo), leva ao passo a passo em Mais
+  $('cv-sim').onclick=()=>{if(pedido)instalar();else{show('mais');s.scrollIntoView({block:'center'})}};
+  $('cv-nao').onclick=guarda;
+  addEventListener('appinstalled',()=>{guarda();s.hidden=true});
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
