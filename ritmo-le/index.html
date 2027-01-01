@@ -84,16 +84,17 @@ mark{background:var(--sol);color:inherit;border-radius:5px;box-shadow:0 0 0 3px 
 <details><summary>E se der problema?</summary><p>Esta é uma versão de teste, oferecida como está, sem garantia. Responda à lista de teste e conte o que aconteceu.</p></details></div>
 <p style="margin-top:30px"><a class="bt" href="teste.html">Abrir a lista de teste</a></p></div></section>
 <footer style="background:var(--esp);color:var(--oat);padding:34px 0;font-size:17px"><div class="w">Ritmo Lê, um programa gratuito da Ritmo Soluções.</div></footer>
+<div id="aviso" role="alert" hidden style="position:fixed;left:12px;right:12px;bottom:12px;max-width:620px;margin:auto;background:var(--sol);border-radius:16px;padding:16px 20px;box-shadow:0 4px 22px #0006;z-index:9"><b>A voz não saiu aqui.</b> Abra esta página no Chrome, no Edge ou no Safari: <a href="https://duartegama26-gif.github.io/ritmo-le/">duartegama26-gif.github.io/ritmo-le</a>. No iPhone, tire também do modo silencioso.</div>
 <script>{
 const $=i=>document.getElementById(i),S=window.speechSynthesis,voz=()=>{const v=S?S.getVoices().filter(v=>/^pt/i.test(v.lang)):[];return v.find(x=>/natural|google|luciana/i.test(x.name)&&/BR/i.test(x.lang))||v.find(x=>/BR/i.test(x.lang))||v[0]};
-let vez=0,guarda=0,btn=null,u=null;
+let mudo=0,saiu=false,vez=0,guarda=0,btn=null,u=null;
 const OUV='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ouvir',PAR='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>Parar';
 const botoes=document.querySelectorAll('.ouvir');botoes.forEach(b=>b.innerHTML=OUV);
-function parar(){vez++;clearTimeout(guarda);if(S)S.cancel();if(btn){btn.innerHTML=OUV;btn=null}$('cx').hidden=true;limpar()}
+function parar(){vez++;clearTimeout(guarda);if(S&&(S.speaking||S.pending))S.cancel();clearTimeout(mudo);$('aviso').hidden=true;if(btn){btn.innerHTML=OUV;btn=null}$('cx').hidden=true;limpar()}
 function limpar(){document.querySelectorAll('#jan p').forEach(p=>{if(p.dataset.t)p.textContent=p.dataset.t})}
 function pintar(el,t,i){let f=i;while(f<t.length&&!/\s/.test(t[f]))f++;const m=document.createElement('mark');m.textContent=t.slice(i,f);el.replaceChildren(t.slice(0,i),m,t.slice(f))}
 function dizer(l,cada,fim){const eu=vez;let k=0;(function prox(){if(eu!==vez)return;if(k>=l.length){fim&&fim();return}const t=l[k],n=k++;cada&&cada(n,0);let ok=false;const seg=()=>{if(ok||eu!==vez)return;ok=true;clearTimeout(guarda);prox()};
- if(!S){guarda=setTimeout(seg,t.length*70);return}u=new SpeechSynthesisUtterance(t);const v=voz();if(v)u.voice=v;u.lang='pt-BR';u.onend=seg;u.onerror=seg;u.onboundary=e=>{if(eu===vez&&cada&&(!e.name||e.name==='word'))cada(n,e.charIndex)};S.speak(u);guarda=setTimeout(seg,5000+t.length*160)})()}
+ if(!S){parar();inicio();$('aviso').hidden=false;return}u=new SpeechSynthesisUtterance(t);const v=voz();if(v)u.voice=v;u.lang='pt-BR';u.onstart=()=>{saiu=true;clearTimeout(mudo);if(eu===vez)$('aviso').hidden=true};if(!saiu&&n===0)mudo=setTimeout(()=>{if(eu===vez){parar();inicio();$('aviso').hidden=false}},5000);u.onend=seg;u.onerror=e=>{if(eu!==vez)return;if(!saiu&&!/interrupted|canceled/.test(e.error)){parar();inicio();$('aviso').hidden=false}else seg()};u.onboundary=e=>{if(eu===vez&&cada&&(!e.name||e.name==='word'))cada(n,e.charIndex)};if(S.speaking||S.pending)setTimeout(()=>{if(eu===vez)S.speak(u)},120);else S.speak(u);S.resume&&S.resume();guarda=setTimeout(seg,5000+t.length*160)})()}
 const frases=e=>{if(e.hidden)return e.textContent.match(/[^.!?]+[.!?]+/g).map(s=>s.trim());return[...e.querySelectorAll('h3,p,li,summary,figcaption')].filter(x=>!x.querySelector('.bt')).map(x=>x.textContent.trim())};
 botoes.forEach(b=>b.onclick=()=>{const era=btn===b;parar();if(era)return;btn=b;b.innerHTML=PAR;dizer(frases($(b.dataset.de)),null,parar)});
 const ps=[...document.querySelectorAll('#jan p')],pc=$('pc'),d=$('dica');ps.forEach(p=>p.dataset.t=p.textContent);
