@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ritmo Lê</title>
+<meta name="claude:search" content="Página do Ritmo Lê, programa gratuito para Windows que lê em voz alta os textos do computador. Traz uma demonstração que fala, o botão de baixar, o passo a passo da instalação e a explicação de privacidade. Visual em tons de creme, rosa seco e marrom.">
+<meta name="description" content="Programa gratuito para Windows que lê em voz alta os textos do computador.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--milk:#FBF7F4;--oat:#E8D8CE;--rose:#B98F88;--taupe:#7A6258;--esp:#3B2F2A;--sol:#FFD54A}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;color-scheme:light;background:var(--milk);color:var(--esp);font:19px/1.6 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:0 20px}h1{font-size:clamp(44px,7vw,68px);line-height:1.02;margin:0 0 14px}h2{font-size:clamp(30px,4.4vw,42px);line-height:1.1;margin:0}
+p{margin:0 0 14px;max-width:62ch}a{color:var(--esp)}button,.bt{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
+.bt{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:12px 26px;border-radius:16px;background:var(--esp);color:#fff;font-weight:700;font-size:21px;text-decoration:none}.bt:hover{background:#56443c}
+.ouvir{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:8px 20px;border-radius:16px;background:var(--sol);font-weight:700}.ouvir:hover{background:#ffe07d}
+svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+section{padding:64px 0}.cab{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-bottom:30px}
+mark{background:var(--sol);color:inherit;border-radius:5px;box-shadow:0 0 0 3px var(--sol)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.topo{background:var(--oat);padding:44px 0 56px}.topo .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.topo p{font-size:22px}.acoes{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 14px}.peq{font-size:16px;color:#5d4a42}
+.pc{background:var(--esp);border-radius:22px;padding:14px 14px 40px;position:relative}.tela{background:#fff;border-radius:12px;height:410px;position:relative;overflow:hidden}
+.jan{position:absolute;inset:18px 92px 18px 18px;border:1px solid #d9cbc2;border-radius:10px;overflow:hidden;font-size:17px;line-height:1.5}.jan b{display:block;background:#f3ebe5;padding:8px 14px;font-size:15px}
+.jan p{margin:0;padding:9px 14px;border-radius:6px}.alvo .jan p{cursor:crosshair}.alvo .jan p:hover{background:#fff3c4}
+.barra{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#22252b;border-radius:16px;padding:7px;display:grid;gap:7px}
+.barra button{width:54px;height:54px;border-radius:13px;background:#343840;color:#f3eee2;display:grid;place-items:center}.barra button:hover{background:#4a505c}.barra .f{color:var(--sol)}.barra .p{color:#f0a08a}.barra .on{background:var(--sol);color:#1b1b1b}
+.chama .f{animation:pu 1.4s infinite}@keyframes pu{50%{box-shadow:0 0 0 9px #ffd54a66}}
+.cx{position:absolute;left:18px;right:92px;bottom:18px;background:#fbf6e9;color:#22252b;border-radius:14px;padding:14px 18px;font:25px/1.5 Verdana,Arial,sans-serif;box-shadow:0 4px 18px #0005}.cx[hidden]{display:none}
+.dica{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-weight:700;font-size:17px}
+@media(max-width:860px){.topo .w{grid-template-columns:minmax(0,1fr)}.tela{height:430px}.jan{inset:10px 84px 10px 10px;font-size:16px}.cx{left:10px;right:84px;font-size:20px;padding:10px 14px}.barra{right:8px}.dica{font-size:15px}}
+</style>
+<header class="topo"><div class="w"><div>
+<h1>Ritmo Lê</h1>
+<p>Um programa que lê em voz alta os textos do computador. Dois cliques e ele começa.</p>
+<div class="acoes"><a class="bt" href="RitmoLe-Instalador.exe" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>Baixar grátis</a><button class="ouvir" data-de="inicio"></button></div>
+<p class="peq">Para computador com Windows 10 ou 11. Versão de teste 1.4.</p>
+<span id="inicio" hidden>O Ritmo Lê fala em voz alta os textos do computador. É grátis. Para baixar, clique no botão marrom, Baixar grátis. Ele funciona em computador com Windows 10 ou 11. Para experimentar agora, clique no alto-falante amarelo da tela ao lado, e depois no começo do texto.</span>
+</div>
+<div class="pc chama" id="pc"><div class="tela"><div class="jan" id="jan"><b>Exemplo de mensagem</b>
+<p>Oi! O passeio ficou para sábado de manhã.</p><p>O ônibus sai às oito horas da frente da escola.</p><p>Leve água, boné e um lanche.</p><p>Qualquer dúvida, me liga.</p></div>
+<div class="cx" id="cx" hidden></div>
+<div class="barra"><button class="f" id="bf" aria-label="Ler"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button><button class="p" id="bp" aria-label="Parar"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button></div></div>
+<div class="dica" id="dica" aria-live="polite">Experimente: clique no alto-falante amarelo</div></div>
+</div></header>
+
+<style>.faz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px}.faz div>span{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:#22252b;margin-bottom:14px}.faz svg{width:38px;height:38px}.faz h3{font-size:23px;margin:0 0 4px;line-height:1.25}.faz p{margin:0}</style>
+<section id="usar"><div class="w"><div class="cab"><h2>Como usar</h2><button class="ouvir" data-de="usar"></button></div>
+<div class="faz">
+<div><span style="color:#ffd54a"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span><h3>Ler um texto</h3><p>Clique no alto-falante e depois no começo do texto. A leitura segue até o fim.</p></div>
+<div><span style="color:#ffb74d"><svg viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><h3>Ler um arquivo</h3><p>Clique na pasta e escolha o arquivo: Word, PDF, PowerPoint ou foto.</p></div>
+<div><span style="color:#81c784"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 10h10M7 14h7"/></svg></span><h3>Ler um pedaço da tela</h3><p>Clique no quadro verde e marque o pedaço com o mouse. Serve para imagens.</p></div>
+<div><span style="color:#f0a08a"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></span><h3>Parar</h3><p>Clique no quadrado. A seta redonda repete a última frase.</p></div>
+<div><span style="color:#4dd0e1"><svg viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h3M13 17h7M15 4a3 3 0 1 0 0 6 3 3 0 1 0 0-6M10 14a3 3 0 1 0 0 6 3 3 0 1 0 0-6"/></svg></span><h3>Mudar o jeito</h3><p>Nos ajustes ficam o volume, a velocidade, o tamanho da letra e a voz.</p></div>
+<div><span style="color:#f3eee2"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg></span><h3>Ler sem clicar</h3><p>Ligue "Ler quando o mouse parar" nos ajustes. Basta descansar o mouse no texto.</p></div>
+</div></div></section>
+
+<style>.inst{background:var(--esp);color:var(--milk)}.inst .ouvir{color:var(--esp)}.inst .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px;align-items:center}.inst ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:20px}.inst li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}.inst li::before{content:counter(n);width:52px;height:52px;border-radius:50%;background:var(--oat);color:var(--esp);display:grid;place-items:center;font-weight:700;font-size:25px}.inst li span{padding-top:9px}
+.az{background:#1f5fa8;color:#fff;padding:24px;border-radius:8px;font-size:17px}.az b{font-size:23px;display:block;margin-bottom:10px}.az u{background:var(--sol);color:#1b1b1b;padding:3px 7px;border-radius:5px;display:inline-block}.az div{display:flex;justify-content:flex-end;gap:10px;margin-top:44px;flex-wrap:wrap}.az i{font-style:normal;padding:8px 14px;background:#fff;color:#222}.az i.s{background:var(--sol);font-weight:700}.fig{margin:0}.fig figcaption{font-size:16px;margin-top:10px;color:var(--oat)}@media(max-width:860px){.inst .g{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="inst" id="instalar"><div class="w"><div class="cab"><h2>Como instalar</h2><button class="ouvir" data-de="passos"></button></div><div class="g" id="passos">
+<ol><li><span>No computador, clique em Baixar grátis.</span></li><li><span>Abra o arquivo RitmoLe-Instalador.</span></li><li><span>Se aparecer uma tela azul, clique em Mais informações e depois em Executar assim mesmo.</span></li><li><span>Espere alguns segundos. O programa abre sozinho e diz oi.</span></li></ol>
+<figure class="fig"><div class="az" role="img" aria-label="Desenho da tela azul do Windows, com Mais informações e Executar assim mesmo em amarelo"><b>O Windows protegeu o computador</b>Um aplicativo não reconhecido foi impedido de iniciar.<br><u>1. Mais informações</u><div><i class="s">2. Executar assim mesmo</i><i>Não executar</i></div></div>
+<figcaption>Desenho de exemplo. A tela azul aparece porque o programa é novo e ainda não tem assinatura digital. Só continue se você baixou o arquivo desta página. Se o antivírus bloquear, não desligue o antivírus.</figcaption></figure></div></div></section>
+
+<section id="privacidade"><div class="w"><div class="cab"><h2>Seus textos ficam no seu computador</h2><button class="ouvir" data-de="priv"></button></div><div id="priv">
+<p>O Ritmo Lê usa a voz do próprio Windows e funciona sem internet. Ele não envia textos, arquivos nem imagens para ninguém. Não pede cadastro e não mostra propaganda.</p>
+<p>O programa guarda duas coisas no computador: os seus ajustes e um registro de erros, sem o texto que foi lido. Ao desinstalar, as duas são apagadas.</p></div></div></section>
+
+<style>.perg{background:var(--oat)}details{border-bottom:2px solid #cdb5a8}summary{cursor:pointer;font-weight:700;font-size:21px;padding:18px 0;min-height:60px}details p{padding-bottom:8px}</style>
+<section class="perg" id="duvidas"><div class="w"><div class="cab"><h2>Dúvidas</h2><button class="ouvir" data-de="lista"></button></div><div id="lista">
+<details open><summary>Quanto custa?</summary><p>Nada. O uso é gratuito, em casa, na escola ou no trabalho.</p></details>
+<details><summary>Funciona no celular?</summary><p>Não. Só em computador com Windows 10 ou 11.</p></details>
+<details><summary>Lê dentro de jogos?</summary><p>Em alguns. Jogos em tela cheia podem bloquear a leitura.</p></details>
+<details><summary>O programa disse que não tem voz em português. E agora?</summary><p>No Windows, abra Configurações, Hora e idioma, Fala. Clique em Adicionar vozes e escolha Português (Brasil).</p></details>
+<details><summary>Como tirar do computador?</summary><p>No Windows, abra Configurações, Aplicativos, Aplicativos instalados. Procure Ritmo Lê e clique em Desinstalar.</p></details>
+<details><summary>E se der problema?</summary><p>Esta é uma versão de teste, oferecida como está, sem garantia. Responda à lista de teste e conte o que aconteceu.</p></details></div>
+<p style="margin-top:30px"><a class="bt" href="teste.html">Abrir a lista de teste</a></p></div></section>
+<footer style="background:var(--esp);color:var(--oat);padding:34px 0;font-size:17px"><div class="w">Ritmo Lê, um programa gratuito da Ritmo Soluções.</div></footer>
+<script>{
+const $=i=>document.getElementById(i),S=window.speechSynthesis,voz=()=>{const v=S?S.getVoices().filter(v=>/^pt/i.test(v.lang)):[];return v.find(x=>/natural|google|luciana/i.test(x.name)&&/BR/i.test(x.lang))||v.find(x=>/BR/i.test(x.lang))||v[0]};
+let vez=0,guarda=0,btn=null,u=null;
+const OUV='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ouvir',PAR='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>Parar';
+const botoes=document.querySelectorAll('.ouvir');botoes.forEach(b=>b.innerHTML=OUV);
+function parar(){vez++;clearTimeout(guarda);if(S)S.cancel();if(btn){btn.innerHTML=OUV;btn=null}$('cx').hidden=true;limpar()}
+function limpar(){document.querySelectorAll('#jan p').forEach(p=>{if(p.dataset.t)p.textContent=p.dataset.t})}
+function pintar(el,t,i){let f=i;while(f<t.length&&!/\s/.test(t[f]))f++;const m=document.createElement('mark');m.textContent=t.slice(i,f);el.replaceChildren(t.slice(0,i),m,t.slice(f))}
+function dizer(l,cada,fim){const eu=vez;let k=0;(function prox(){if(eu!==vez)return;if(k>=l.length){fim&&fim();return}const t=l[k],n=k++;cada&&cada(n,0);let ok=false;const seg=()=>{if(ok||eu!==vez)return;ok=true;clearTimeout(guarda);prox()};
+ if(!S){guarda=setTimeout(seg,t.length*70);return}u=new SpeechSynthesisUtterance(t);const v=voz();if(v)u.voice=v;u.lang='pt-BR';u.onend=seg;u.onerror=seg;u.onboundary=e=>{if(eu===vez&&cada&&(!e.name||e.name==='word'))cada(n,e.charIndex)};S.speak(u);guarda=setTimeout(seg,5000+t.length*160)})()}
+const frases=e=>{if(e.hidden)return e.textContent.match(/[^.!?]+[.!?]+/g).map(s=>s.trim());return[...e.querySelectorAll('h3,p,li,summary,figcaption')].filter(x=>!x.querySelector('.bt')).map(x=>x.textContent.trim())};
+botoes.forEach(b=>b.onclick=()=>{const era=btn===b;parar();if(era)return;btn=b;b.innerHTML=PAR;dizer(frases($(b.dataset.de)),null,parar)});
+const ps=[...document.querySelectorAll('#jan p')],pc=$('pc'),d=$('dica');ps.forEach(p=>p.dataset.t=p.textContent);
+const inicio=()=>{pc.className='pc chama';$('bf').className='f';d.textContent='Experimente: clique no alto-falante amarelo'};
+$('bf').onclick=()=>{parar();pc.className='pc alvo';$('bf').className='f on';d.textContent='Agora clique no começo do texto';dizer(['Agora clique no começo do texto.'])};
+$('bp').onclick=()=>{parar();inicio()};
+ps.forEach((p,i)=>p.onclick=()=>{if(!pc.classList.contains('alvo'))return;parar();pc.className='pc';$('bf').className='f';d.textContent='Lendo até o fim';const r=ps.slice(i),cx=$('cx');dizer(r.map(x=>x.dataset.t),(n,c)=>{limpar();cx.hidden=false;const t=r[n].dataset.t;pintar(cx,t,c);pintar(r[n],t,c)},()=>{parar();inicio()})});
+addEventListener('pagehide',parar);if(S)S.getVoices();
+}</script></body></html>
